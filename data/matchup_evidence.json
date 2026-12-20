@@ -1,0 +1,12 @@
+{
+  "dataset": "BrawlFish matchup evidence",
+  "version": "1.0.0",
+  "status": "empty",
+  "updated_at": null,
+  "policy": {
+    "allow_unverified_for_scoring": false,
+    "ranked_and_professional_data_must_remain_separate": true,
+    "require_source_and_retrieval_date": true
+  },
+  "records": []
+}
