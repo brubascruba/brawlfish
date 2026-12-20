@@ -16,12 +16,12 @@
       "stu",
       "bull",
       "gus",
-      "jene",
+      "Gene",
       "lumi",
-      "tik",
+      "Tick",
       "dynamike",
       "mico",
-      "bow",
+      "Bo",
       "pierce",
       "leon",
       "otis",
@@ -32,15 +32,23 @@
     "names_to_verify": [
       "thunderfrogs",
       "najia",
-      "jene",
       "lumi",
-      "tik",
       "pierce"
     ],
-    "notes": "Names are preserved exactly as provided. Ambiguous names must be verified before mapping to canonical game entities."
+    "notes": "Canonical names Tick, Bo, and Gene were confirmed by the user and normalized. Other unresolved names remain unchanged pending confirmation.",
+    "name_aliases": {
+      "tik": "Tick",
+      "bow": "Bo",
+      "jene": "Gene"
+    }
   },
   "draft_methodology": {
-    "pick_order": [1, 2, 2, 1],
+    "pick_order": [
+      1,
+      2,
+      2,
+      1
+    ],
     "evaluation": {
       "minimum": -10,
       "maximum": 10,
@@ -92,7 +100,11 @@
       "eval": "number (-10 to 10)",
       "tag": "!!|!|?!|?|??|null"
     },
-    "result_values": ["win", "loss", "unknown"]
+    "result_values": [
+      "win",
+      "loss",
+      "unknown"
+    ]
   },
   "matches": [],
   "statistics": {
