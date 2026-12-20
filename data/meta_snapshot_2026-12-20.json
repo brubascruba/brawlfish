@@ -1,0 +1,230 @@
+{
+  "dataset": "BrawlFish ranked meta snapshot",
+  "version": "1.0.0",
+  "snapshot_date": "2026-12-20",
+  "region": "global_ranked_sample",
+  "target_rank": "Legendary",
+  "source": {
+    "name": "BrawlZone",
+    "url": "https://brawlzone.net/tier-list/ranked/rank/legendary",
+    "retrieved_at": "2026-12-20",
+    "sample_window": "7 days",
+    "sampled_battles": 2356572,
+    "note": "Third-party sampled Ranked data; 3v3 modes. Tier/meta score combines adjusted win rate and pick rate. Not official Supercell telemetry."
+  },
+  "latest_confirmed_balance_patch": {
+    "date": "2026-11-11",
+    "source_name": "Supercell November 2026 Release Notes",
+    "source_url": "https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/",
+    "note": "No later official balance patch identified in sources checked as of snapshot date."
+  },
+  "user_pool_exact": [
+    "Chester",
+    "thunderfrogs",
+    "colt",
+    "najia",
+    "Meeple",
+    "frank",
+    "stu",
+    "bull",
+    "gus",
+    "jene",
+    "lumi",
+    "tik",
+    "dynamike",
+    "mico",
+    "bow",
+    "pierce",
+    "leon",
+    "otis",
+    "janet",
+    "edgar",
+    "draco"
+  ],
+  "pool_mapping_policy": "Keep user-provided spellings unchanged. Candidate canonical mappings are advisory only and do not silently rewrite profile data.",
+  "user_pool_ranked_results": [
+    {
+      "user_name": "edgar",
+      "canonical_candidate": "Edgar",
+      "tier": "S",
+      "win_rate_percent": 52.3,
+      "pick_rate_percent": 3,
+      "note": "High-confidence exact name match."
+    },
+    {
+      "user_name": "Chester",
+      "canonical_candidate": "Chester",
+      "tier": "B",
+      "win_rate_percent": 50.3,
+      "pick_rate_percent": 2.5
+    },
+    {
+      "user_name": "colt",
+      "canonical_candidate": "Colt",
+      "tier": "B",
+      "win_rate_percent": 51,
+      "pick_rate_percent": 3.2
+    },
+    {
+      "user_name": "bull",
+      "canonical_candidate": "Bull",
+      "tier": "B",
+      "win_rate_percent": 50.1,
+      "pick_rate_percent": 0.6
+    },
+    {
+      "user_name": "thunderfrogs",
+      "canonical_candidate": "Thunder Frogs",
+      "tier": "B",
+      "win_rate_percent": 50,
+      "pick_rate_percent": 1.4,
+      "note": "Likely canonical spacing variant; confirm before normalizing."
+    },
+    {
+      "user_name": "najia",
+      "canonical_candidate": "Najia",
+      "tier": "C",
+      "win_rate_percent": 48,
+      "pick_rate_percent": 1.3
+    },
+    {
+      "user_name": "Mico",
+      "canonical_candidate": "Mico",
+      "tier": "C",
+      "win_rate_percent": 46.9,
+      "pick_rate_percent": 0.7
+    },
+    {
+      "user_name": "pierce",
+      "canonical_candidate": "Pierce",
+      "tier": "C",
+      "win_rate_percent": 50.2,
+      "pick_rate_percent": 1.5
+    },
+    {
+      "user_name": "leon",
+      "canonical_candidate": "Leon",
+      "tier": "C",
+      "win_rate_percent": 48.9,
+      "pick_rate_percent": 0.4
+    },
+    {
+      "user_name": "gus",
+      "canonical_candidate": "Gus",
+      "tier": "C",
+      "win_rate_percent": 47.7,
+      "pick_rate_percent": 1.5
+    },
+    {
+      "user_name": "stu",
+      "canonical_candidate": "Stu",
+      "tier": "C",
+      "win_rate_percent": 48,
+      "pick_rate_percent": 1.5
+    },
+    {
+      "user_name": "frank",
+      "canonical_candidate": "Frank",
+      "tier": "D",
+      "win_rate_percent": 49,
+      "pick_rate_percent": 0.1
+    },
+    {
+      "user_name": "Meeple",
+      "canonical_candidate": "Meeple",
+      "tier": "E",
+      "win_rate_percent": 45.8,
+      "pick_rate_percent": 0.4
+    },
+    {
+      "user_name": "otis",
+      "canonical_candidate": "Otis",
+      "tier": "E",
+      "win_rate_percent": 46,
+      "pick_rate_percent": 0.8
+    },
+    {
+      "user_name": "lumi",
+      "canonical_candidate": "Lumi",
+      "tier": "F",
+      "win_rate_percent": 44.7,
+      "pick_rate_percent": 0.3
+    },
+    {
+      "user_name": "dynamike",
+      "canonical_candidate": "Dynamike",
+      "tier": "F",
+      "win_rate_percent": 41.9,
+      "pick_rate_percent": 0.2
+    },
+    {
+      "user_name": "janet",
+      "canonical_candidate": "Janet",
+      "tier": "B",
+      "win_rate_percent": 50.2,
+      "pick_rate_percent": 1.3
+    },
+    {
+      "user_name": "tik",
+      "canonical_candidate": null,
+      "tier": null,
+      "note": "Unresolved spelling; do not assume Tick."
+    },
+    {
+      "user_name": "bow",
+      "canonical_candidate": null,
+      "tier": null,
+      "note": "Unresolved spelling; do not assume Bo."
+    },
+    {
+      "user_name": "jene",
+      "canonical_candidate": null,
+      "tier": null,
+      "note": "Unresolved spelling; do not assume Gene."
+    },
+    {
+      "user_name": "draco",
+      "canonical_candidate": "Draco",
+      "tier": null,
+      "note": "Not present in the displayed Legendary tier rows; no tier assigned from this source."
+    }
+  ],
+  "mode_leaders_ranked_global_sample": [
+    {
+      "mode": "Gem Grab",
+      "leader": "Bo",
+      "win_rate_percent": 57.4
+    },
+    {
+      "mode": "Brawl Ball",
+      "leader": "Bibi",
+      "win_rate_percent": 56
+    },
+    {
+      "mode": "Knockout",
+      "leader": "Tick",
+      "win_rate_percent": 56
+    },
+    {
+      "mode": "Hot Zone",
+      "leader": "Bibi",
+      "win_rate_percent": 58.3
+    },
+    {
+      "mode": "Heist",
+      "leader": "Jessie",
+      "win_rate_percent": 58.6
+    },
+    {
+      "mode": "Bounty",
+      "leader": "Tick",
+      "win_rate_percent": 56
+    }
+  ],
+  "policy": {
+    "ranked_data_is_not_professional_esports_data": true,
+    "tier_is_not_a_map_specific_counter_or_pairwise_matchup": true,
+    "do_not_use_this_snapshot_to_create_pairwise_advantage_records": true,
+    "require_new_snapshot_after_balance_patch_or_material_meta_shift": true
+  }
+}
