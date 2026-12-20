@@ -44,6 +44,8 @@ test("withholds score when evidence coverage is incomplete", () => {
   assert.equal(result.score, null);
   assert.equal(result.status, "insufficient_matchup_data");
   assert.equal(result.coverage.possible_pairs, 9);
+  assert.equal(result.context.status, "context_only");
+  assert.equal(result.context.pick_timing.length, 6);
 });
 
 test("scores only with complete, unambiguous evidence coverage", () => {
