@@ -310,9 +310,8 @@
   ],
   "pending_identity_checks": [
     {
-      "player_pool_name": "thunderfrogs",
-      "reason": "User confirmed the intended localized/display name is 'громожабы'. Canonical English brawler identity and game-data ID remain unverified; do not infer a match.",
-      "user_confirmed_localized_name": "громожабы"
+      "player_pool_name": "Thunderfrogs",
+      "reason": "User confirmed the English, non-localized name 'Thunderfrogs'. Exact game-data identity and ID remain unverified; do not infer a match."
     },
     {
       "player_pool_name": "Otis",
