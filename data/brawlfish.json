@@ -8,7 +8,7 @@
     "power_level": 11,
     "brawlers": [
       "Chester",
-      "thunderfrogs",
+      "Thunderfrogs",
       "colt",
       "najia",
       "Meeple",
@@ -30,12 +30,12 @@
       "draco"
     ],
     "names_to_verify": [
-      "thunderfrogs",
+      "Thunderfrogs",
       "najia",
       "lumi",
       "pierce"
     ],
-    "notes": "Canonical names Tick, Bo, and Gene were confirmed by the user and normalized. The user clarified that 'thunderfrogs' means the localized/display name 'громожабы'; canonical English brawler identity remains unverified.",
+    "notes": "Canonical names Tick, Bo, and Gene were confirmed by the user and normalized. The user confirmed the English, non-localized name 'Thunderfrogs'; its exact game-data identity/ID remains to be verified.",
     "name_aliases": {
       "tik": "Tick",
       "bow": "Bo",
