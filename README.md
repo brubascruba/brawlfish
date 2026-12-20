@@ -15,6 +15,7 @@ BrawlFish is a draft-analysis project for Brawl Stars Ranked. Its goal is to eva
 - [x] Team-synergy evidence component (kept separate from matchup scoring)
 - [x] Map-geometry profile validation and descriptive context
 - [x] Trait-level brawler profiles with provenance and conflict handling
+- [x] Qualitative brawler/map-geometry interaction rules with conflict handling
 - [ ] Calibrated combined model, match import, and analytics reporting
 
 The project is intentionally being built in small, verifiable steps. No match outcomes, pick statistics, or meta claims are fabricated.
@@ -25,7 +26,7 @@ The engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, an
 
 ## Team synergy and map geometry
 
-Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` and brawler trait registry in `data/brawler_profiles.json` start empty until verified records are reviewed. Brawler traits are descriptive only and never change numeric scores. See [docs/SYNERGY.md](docs/SYNERGY.md), [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md), and [docs/BRAWLER_PROFILES.md](docs/BRAWLER_PROFILES.md).
+Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` and brawler trait registry in `data/brawler_profiles.json` start empty until verified records are reviewed. Brawler traits are descriptive only and never change numeric scores. Map-fit rules join verified traits to exact map features as qualitative expert-review context only; the rule registry in `data/map_fit_rules.json` starts empty and does not change numeric scores. See [docs/SYNERGY.md](docs/SYNERGY.md), [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md), and [docs/BRAWLER_PROFILES.md](docs/BRAWLER_PROFILES.md), and [docs/MAP_FIT.md](docs/MAP_FIT.md).
 
 ## Matchup evidence
 
