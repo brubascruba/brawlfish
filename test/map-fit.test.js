@@ -5,6 +5,7 @@ import { analyzeMapFit, validateMapFitRule } from "../src/draft/map-fit.js";
 const mapGeometry={status:"available",map_context:{map:"Example Map",mode:"Gem Grab",geometry:{
   open_sightlines:3,wall_density:1,bush_density:2,water_barriers:0,choke_points:2,destructible_cover:1
 }}};
+const draftContext={map:"Example Map",mode:"Gem Grab"};
 const brawlerContext={status:"partial",brawlers:[
   {brawler:"Chester",traits:{range_class:{value:"long"}}},
   {brawler:"Colt",traits:{wall_interaction:{value:"breaks_walls"}}},
@@ -34,7 +35,7 @@ test("matches only exact trait values and geometry levels",()=>{
   assert.equal(result.map_fit[1].status,"no_reviewed_interaction_rule");
 });
 test("does not apply rules to a different geometry level",()=>{
-  const result=analyzeMapFit({},mapGeometry,brawlerContext,[rule({geometry_level:2})]);
+  const result=analyzeMapFit(draftContext,mapGeometry,brawlerContext,[rule({geometry_level:2})]);
   assert.equal(result.status,"no_reviewed_rules");
 });
 test("withholds map fit when geometry is missing or conflicting",()=>{
@@ -42,7 +43,7 @@ test("withholds map fit when geometry is missing or conflicting",()=>{
   assert.equal(analyzeMapFit({}, {status:"conflict"},brawlerContext,[rule()]).status,"insufficient_context");
 });
 test("detects contradictory reviewed effects for the same condition",()=>{
-  const result=analyzeMapFit({},mapGeometry,brawlerContext,[
+  const result=analyzeMapFit(draftContext,mapGeometry,brawlerContext,[
     rule(),rule({rule_id:"FIT-002",effect:"constrains",source_name:"Second synthetic fixture"})
   ]);
   assert.equal(result.status,"conflict");
@@ -50,7 +51,7 @@ test("detects contradictory reviewed effects for the same condition",()=>{
   assert.equal(result.map_fit[0].findings.length,0);
 });
 test("does not emit a numeric score or rank",()=>{
-  const result=analyzeMapFit({},mapGeometry,brawlerContext,[rule()]);
+  const result=analyzeMapFit(draftContext,mapGeometry,brawlerContext,[rule()]);
   assert.equal("score" in result,false);
   assert.equal("ranked_picks" in result,false);
 });
