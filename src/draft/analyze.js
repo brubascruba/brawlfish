@@ -20,7 +20,6 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapPr
       validation,
       context: analyzeDraftContext(draft, playerPool),
       map_geometry: analyzeMapGeometry(draft, mapProfiles),
-    brawler_profiles: analyzeBrawlerProfiles(draft, brawlerProfiles),
       brawler_profiles: analyzeBrawlerProfiles(draft, brawlerProfiles),
       coverage: { possible_pairs: 0, covered_pairs: 0, ratio: 0 },
       evidence: [],
@@ -71,6 +70,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapPr
     validation,
     context,
     map_geometry: analyzeMapGeometry(draft, mapProfiles),
+    brawler_profiles: analyzeBrawlerProfiles(draft, brawlerProfiles),
     coverage: {
       possible_pairs: possiblePairs,
       covered_pairs: coveredPairs,
