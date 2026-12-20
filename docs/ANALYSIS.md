@@ -4,10 +4,11 @@ BrawlFish combines structural validation with the verified Ranked matchup eviden
 
 ## API
 
-`analyzeDraft(draft, playerPool, evidenceRecords)` is exported from `src/draft/analyze.js`.
+`analyzeDraft(draft, playerPool, evidenceRecords, mapProfiles)` is exported from `src/draft/analyze.js`. The fourth argument is optional and defaults to an empty map-profile list.
 
 The result includes:
 - `context`: a separate, non-scoring interpretation of pick timing, opening/closing pick ownership, and bans that remove brawlers from the configured player pool.
+- `map_geometry`: descriptive geometry for the exact map and mode when an active, verified game-reference profile is supplied; otherwise `insufficient_map_data`. This component never changes matchup score.
 - `status`: `invalid_draft`, `insufficient_matchup_data`, or `scored`
 - `score`: numeric value from -10 to +10, or `null`
 - `coverage`: covered opposing pick pairs versus all possible opposing pick pairs
@@ -26,3 +27,10 @@ This is a deliberately conservative first scoring model. It does not yet model p
 ## Data integrity
 
 Test fixtures use `example.com` and synthetic values solely to test behavior. They are not real Brawl Stars matchup claims and must never be copied into the production evidence registry.
+
+## Map geometry integration
+
+Map geometry is supplied through the separate `data/map_geometry.json` registry
+and evaluated by `analyzeMapGeometry`. It is exposed as context only; it is
+not folded into the matchup score. Missing or conflicting geometry never
+changes the score or gets silently inferred from the map name.
