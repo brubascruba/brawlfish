@@ -22,7 +22,10 @@ export function rankNextPickCandidates(draft, playerPool = [], evidenceRecords =
   if (!["user", "opponent"].includes(draft.userTeam)) errors.push('userTeam must be "user" or "opponent".');
   if (!Array.isArray(playerPool) || playerPool.length === 0 || playerPool.some(name => !isName(name))) {
     errors.push("A non-empty playerPool of brawler names is required.");
+  } else if (new Set(playerPool).size !== playerPool.length) {
+    errors.push("playerPool must not contain duplicate brawler names.");
   }
+  if (!Array.isArray(evidenceRecords)) errors.push("evidenceRecords must be an array.");
   if (!Array.isArray(draft.picks) || draft.picks.length > 5) {
     errors.push("picks must be an array containing zero to five completed picks.");
   }
