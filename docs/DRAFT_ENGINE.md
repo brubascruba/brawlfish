@@ -25,6 +25,10 @@ The explicit `team` field on every pick is checked against this sequence. This a
 - Every user-team pick must be present in `playerPool`.
 - Brawler names are compared exactly. Ambiguous profile names are not silently canonicalized.
 
+## Draft context
+
+`analyzeDraftContext(draft, playerPool)` is exported from `src/draft/context.js`. It labels each pick by its position in the 1-2-2-1 sequence, identifies which team owns the opening and closing picks, and reports bans that remove brawlers from the configured player pool. It does not score picks or infer ban value. Invalid drafts return no timing interpretation.
+
 ## Evaluation contract
 
 A structurally valid draft currently returns:
@@ -34,7 +38,7 @@ A structurally valid draft currently returns:
 - `tag: null`
 - `confidence: "not_scored"`
 
-This is intentional. A score from -10 to +10 must not be generated until BrawlFish has curated, versioned evidence for map/mode matchups, team synergy, and counter-picks. The future evaluator should return score components, evidence references, rationale, and confidence rather than a black-box number.
+This is intentional. A score from -10 to +10 must not be generated until BrawlFish has curated, versioned evidence for map/mode matchups, team synergy, and counter-picks. The evaluator returns score components, evidence references, rationale, and confidence rather than a black-box number. Pick timing and pool-ban effects are exposed separately as context, not as evidence of advantage.
 
 ## Run tests
 
