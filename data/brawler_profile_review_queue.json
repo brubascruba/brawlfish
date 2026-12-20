@@ -311,7 +311,8 @@
   "pending_identity_checks": [
     {
       "player_pool_name": "thunderfrogs",
-      "reason": "No exact canonical brawler-name match established; do not map to a similarly named brawler or skin."
+      "reason": "User confirmed the intended localized/display name is 'громожабы'. Canonical English brawler identity and game-data ID remain unverified; do not infer a match.",
+      "user_confirmed_localized_name": "громожабы"
     },
     {
       "player_pool_name": "Otis",
