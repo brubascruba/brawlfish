@@ -34,3 +34,12 @@ Map geometry is supplied through the separate `data/map_geometry.json` registry
 and evaluated by `analyzeMapGeometry`. It is exposed as context only; it is
 not folded into the matchup score. Missing or conflicting geometry never
 changes the score or gets silently inferred from the map name.
+
+
+## Brawler profile context
+
+The optional fifth argument to `analyzeDraft` is a brawler-profile array.
+The result includes `brawler_profiles`, which attaches only active, verified,
+trait-level records to the six selected picks. Missing profiles remain missing;
+contradictory verified values are reported. This context is descriptive and
+does not alter matchup scoring, synergy, or map geometry.
