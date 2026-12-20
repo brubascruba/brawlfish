@@ -14,6 +14,7 @@ BrawlFish is a draft-analysis project for Brawl Stars Ranked. Its goal is to eva
 - [x] Next-pick recommendation logic with evidence coverage gates
 - [x] Team-synergy evidence component (kept separate from matchup scoring)
 - [x] Map-geometry profile validation and descriptive context
+- [x] Trait-level brawler profiles with provenance and conflict handling
 - [ ] Calibrated combined model, match import, and analytics reporting
 
 The project is intentionally being built in small, verifiable steps. No match outcomes, pick statistics, or meta claims are fabricated.
@@ -24,7 +25,7 @@ The engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, an
 
 ## Team synergy and map geometry
 
-Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` starts empty until verified map/mode profiles are reviewed. See [docs/SYNERGY.md](docs/SYNERGY.md) and [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md).
+Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` and brawler trait registry in `data/brawler_profiles.json` start empty until verified records are reviewed. Brawler traits are descriptive only and never change numeric scores. See [docs/SYNERGY.md](docs/SYNERGY.md), [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md), and [docs/BRAWLER_PROFILES.md](docs/BRAWLER_PROFILES.md).
 
 ## Matchup evidence
 
