@@ -28,12 +28,12 @@
     "stu",
     "bull",
     "gus",
-    "jene",
+    "Gene",
     "lumi",
-    "tik",
+    "Tick",
     "dynamike",
     "mico",
-    "bow",
+    "Bo",
     "pierce",
     "leon",
     "otis",
@@ -41,7 +41,7 @@
     "edgar",
     "draco"
   ],
-  "pool_mapping_policy": "Keep user-provided spellings unchanged. Candidate canonical mappings are advisory only and do not silently rewrite profile data.",
+  "pool_mapping_policy": "User confirmed the canonical mappings tik -> Tick, bow -> Bo, and jene -> Gene on 2026-12-20. Other unresolved spellings remain unchanged.",
   "user_pool_ranked_results": [
     {
       "user_name": "edgar",
@@ -165,22 +165,28 @@
       "pick_rate_percent": 1.3
     },
     {
-      "user_name": "tik",
-      "canonical_candidate": null,
+      "user_name": "Tick",
+      "canonical_candidate": "Tick",
       "tier": null,
-      "note": "Unresolved spelling; do not assume Tick."
+      "win_rate_percent": null,
+      "pick_rate_percent": null,
+      "note": "Canonical name confirmed by user; no Legendary-tier statistics for this brawler were captured in this snapshot."
     },
     {
-      "user_name": "bow",
-      "canonical_candidate": null,
+      "user_name": "Bo",
+      "canonical_candidate": "Bo",
       "tier": null,
-      "note": "Unresolved spelling; do not assume Bo."
+      "win_rate_percent": null,
+      "pick_rate_percent": null,
+      "note": "Canonical name confirmed by user; no Legendary-tier statistics for this brawler were captured in this snapshot."
     },
     {
-      "user_name": "jene",
-      "canonical_candidate": null,
+      "user_name": "Gene",
+      "canonical_candidate": "Gene",
       "tier": null,
-      "note": "Unresolved spelling; do not assume Gene."
+      "win_rate_percent": null,
+      "pick_rate_percent": null,
+      "note": "Canonical name confirmed by user; no Legendary-tier statistics for this brawler were captured in this snapshot."
     },
     {
       "user_name": "draco",
