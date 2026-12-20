@@ -1,0 +1,463 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "BrawlFish provisional visual map-geometry review queue",
+  "snapshot_date": "2026-12-20",
+  "status": "provisional_not_engine_eligible",
+  "scope": "core_ranked_3v3_season_52",
+  "feature_scale": {
+    "open_sightlines": "0=very obstructed, 1=mostly obstructed, 2=mixed, 3=mostly open",
+    "wall_density": "0=none, 1=sparse, 2=moderate, 3=dense",
+    "bush_density": "0=none, 1=sparse, 2=moderate, 3=dense",
+    "water_barriers": "0=none, 1=isolated, 2=multiple or route-shaping, 3=dominant",
+    "choke_points": "0=none, 1=few, 2=several, 3=pronounced/multiple",
+    "destructible_cover": "0=none, 1=sparse, 2=moderate, 3=dense"
+  },
+  "provenance": {
+    "map_pool_source": "https://brawlzone.net/ranked",
+    "asset_source_name": "Brawlify CDN map layout assets",
+    "asset_source_basis": "Brawlify CDN repository states its map assets are extracted directly from the game; BrawlZone associates each map-layout image with the current Season 52 map listing.",
+    "asset_source_reference": "https://github.com/DEV-DIBSTER/Brawlify-CDN",
+    "asset_url_template": "https://cdn.brawlify.com/maps/regular/{asset_id}.png",
+    "retrieved_at": "2026-12-20"
+  },
+  "policy": [
+    "All geometry values below are provisional visual annotations of the corresponding map-layout image.",
+    "They are not official numeric game fields and have not been independently reviewed by a human maintainer.",
+    "Do not copy these records into data/map_geometry.json or use them in draft analysis until each map has been reviewed against the current in-game layout.",
+    "Do not interpret the ordinal levels as win-rate effects or as a brawler recommendation."
+  ],
+  "maps": [
+    {
+      "mode": "Gem Grab",
+      "map": "Double Swoosh",
+      "asset_id": 15000115,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000115.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 1,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "closed"
+      },
+      "visual_notes": "Dense central/side bush corridors; several narrow passages around the mine."
+    },
+    {
+      "mode": "Gem Grab",
+      "map": "Gem Fort",
+      "asset_id": 15000010,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000010.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Long connected wall-and-bush corridors create several constrained approaches."
+    },
+    {
+      "mode": "Gem Grab",
+      "map": "Hard Rock Mine",
+      "asset_id": 15000007,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000007.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 2,
+        "destructible_cover": 1,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Large central bush lane with side routes and separated wall groups."
+    },
+    {
+      "mode": "Gem Grab",
+      "map": "Undermine",
+      "asset_id": 15000011,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000011.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Multiple bush belts and wall clusters around the central gem lane."
+    },
+    {
+      "mode": "Heist",
+      "map": "Bridge Too Far",
+      "asset_id": 15000072,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000072.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 2,
+        "destructible_cover": 1,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Relatively open central routes; map has pronounced side structures and limited bush pockets."
+    },
+    {
+      "mode": "Heist",
+      "map": "Hot Potato",
+      "asset_id": 15000053,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000053.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 3,
+        "wall_density": 1,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 1,
+        "destructible_cover": 2,
+        "lane_structure": "open"
+      },
+      "visual_notes": "Broad open lanes with isolated cover and bush pockets."
+    },
+    {
+      "mode": "Heist",
+      "map": "Kaboom Canyon",
+      "asset_id": 15000018,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000018.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 1,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 2,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "closed"
+      },
+      "visual_notes": "Central bush and water structures divide the approach into narrow routes."
+    },
+    {
+      "mode": "Heist",
+      "map": "Safe Zone",
+      "asset_id": 15000019,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000019.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 2,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Central and side water pools with substantial bush cover and alternate lanes."
+    },
+    {
+      "mode": "Bounty",
+      "map": "Dry Season",
+      "asset_id": 15000083,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000083.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 3,
+        "wall_density": 1,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 1,
+        "destructible_cover": 2,
+        "lane_structure": "open"
+      },
+      "visual_notes": "Broad sightlines with bush blocks near the outer lanes and sparse cover."
+    },
+    {
+      "mode": "Bounty",
+      "map": "Hideout",
+      "asset_id": 15000022,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000022.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 3,
+        "wall_density": 1,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 1,
+        "destructible_cover": 2,
+        "lane_structure": "open"
+      },
+      "visual_notes": "Open central area with separated bush islands and low wall density."
+    },
+    {
+      "mode": "Bounty",
+      "map": "Layer Cake",
+      "asset_id": 15000082,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000082.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 1,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Bush-heavy lanes and wall groups; a water feature interrupts one route."
+    },
+    {
+      "mode": "Bounty",
+      "map": "Shooting Star",
+      "asset_id": 15000005,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000005.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 3,
+        "wall_density": 1,
+        "bush_density": 1,
+        "water_barriers": 2,
+        "choke_points": 1,
+        "destructible_cover": 1,
+        "lane_structure": "open"
+      },
+      "visual_notes": "Open firing lanes with isolated water and cover features."
+    },
+    {
+      "mode": "Brawl Ball",
+      "map": "Center Stage",
+      "asset_id": 15000132,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000132.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Central objective corridor with medium cover and bush blocks along the sides."
+    },
+    {
+      "mode": "Brawl Ball",
+      "map": "Pinball Dreams",
+      "asset_id": 15000118,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000118.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Repeated wall-and-bush bands create multiple narrow approaches to the ball lane."
+    },
+    {
+      "mode": "Brawl Ball",
+      "map": "Sneaky Fields",
+      "asset_id": 15000050,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000050.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 1,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 3,
+        "lane_structure": "closed"
+      },
+      "visual_notes": "Very bush- and wall-dense central area with narrow entry lanes."
+    },
+    {
+      "mode": "Brawl Ball",
+      "map": "Triple Dribble",
+      "asset_id": 15000025,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000025.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 2,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 3,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Strong central wall structure and several constrained routes toward the goal."
+    },
+    {
+      "mode": "Hot Zone",
+      "map": "Dueling Beetles",
+      "asset_id": 15000306,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000306.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 1,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "closed"
+      },
+      "visual_notes": "Dense central zone cover and narrow approaches around the objective."
+    },
+    {
+      "mode": "Hot Zone",
+      "map": "Open Business",
+      "asset_id": 15000292,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000292.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 2,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Two separated objective zones with water, bush corridors, and wall choke points."
+    },
+    {
+      "mode": "Hot Zone",
+      "map": "Parallel Plays",
+      "asset_id": 15000293,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000293.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 3,
+        "water_barriers": 2,
+        "choke_points": 3,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Two objective zones with dense central cover, water, and multiple lane barriers."
+    },
+    {
+      "mode": "Hot Zone",
+      "map": "Ring of Fire",
+      "asset_id": 15000300,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000300.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 2,
+        "choke_points": 3,
+        "destructible_cover": 3,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Central zone bordered by long bush/wall belts and water pockets."
+    },
+    {
+      "mode": "Knockout",
+      "map": "Belle's Rock",
+      "asset_id": 15000368,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000368.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 3,
+        "water_barriers": 0,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Bush-rich central and side cover with a few narrow approach routes."
+    },
+    {
+      "mode": "Knockout",
+      "map": "Flaring Phoenix",
+      "asset_id": 15000440,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000440.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 2,
+        "bush_density": 2,
+        "water_barriers": 2,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Mixed open lanes, water pockets, and several wall clusters."
+    },
+    {
+      "mode": "Knockout",
+      "map": "New Horizons",
+      "asset_id": 15000703,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000703.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 2,
+        "wall_density": 3,
+        "bush_density": 2,
+        "water_barriers": 2,
+        "choke_points": 2,
+        "destructible_cover": 2,
+        "lane_structure": "mixed"
+      },
+      "visual_notes": "Long wall-and-bush strips and water create separated lanes."
+    },
+    {
+      "mode": "Knockout",
+      "map": "Out in the Open",
+      "asset_id": 15000548,
+      "image_url": "https://cdn.brawlify.com/maps/regular/15000548.png",
+      "review_status": "needs_human_review",
+      "confidence": "provisional",
+      "candidate_geometry": {
+        "open_sightlines": 3,
+        "wall_density": 2,
+        "bush_density": 2,
+        "water_barriers": 2,
+        "choke_points": 1,
+        "destructible_cover": 2,
+        "lane_structure": "open"
+      },
+      "visual_notes": "Mostly long sightlines with isolated obstacles and water features."
+    }
+  ]
+}
