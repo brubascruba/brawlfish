@@ -24,6 +24,10 @@ The project is intentionally being built in small, verifiable steps. No match ou
 
 The engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. Matchup scoring is gated on complete, unambiguous, verified Ranked evidence. Next-pick recommendations use the same conservative evidence policy. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md) and [docs/RECOMMENDATIONS.md](docs/RECOMMENDATIONS.md). Run tests with `npm test` (Node.js 20+).
 
+## Core Ranked map pool
+
+The dated core 3v3 Ranked map pool is recorded in `data/ranked_map_pool_2026-12-20.json` (Season 52): Gem Grab, Brawl Ball, Hot Zone, Heist, Bounty, and Knockout, with four maps per mode. The exact-match validator and lookup helpers are in `src/draft/ranked-map-pool.js`. This is a seasonal map-membership snapshot only; it does not infer geometry, map-specific picks, or matchup scores. See [docs/RANKED_MAP_POOL.md](docs/RANKED_MAP_POOL.md).
+
 ## Team synergy and map geometry
 
 Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` and brawler trait registry in `data/brawler_profiles.json` start empty until verified records are reviewed. Brawler traits are descriptive only and never change numeric scores. Map-fit rules join verified traits to exact map features as qualitative expert-review context only; the rule registry in `data/map_fit_rules.json` starts empty and does not change numeric scores. See [docs/SYNERGY.md](docs/SYNERGY.md), [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md), and [docs/BRAWLER_PROFILES.md](docs/BRAWLER_PROFILES.md), and [docs/MAP_FIT.md](docs/MAP_FIT.md).
