@@ -4,20 +4,27 @@ BrawlFish is a draft-analysis project for Brawl Stars Ranked. Its goal is to eva
 
 ## Project status
 
-**Stage:** draft validation engine v0.1
+**Stage:** modular evidence-gated draft engine prototype
 
-- [x] Initial player profile and match database
+- [x] Initial player profile and match database schema
 - [x] Draft evaluation scale and match record contract
-- [ ] Source adapters
-- [x] Draft structure validation engine (v0.1; numeric matchup scoring pending)
-- [ ] Match import and analytics
-- [ ] Analytics and reporting
+- [ ] Source adapters and production data ingestion
+- [x] Draft structure validation
+- [x] Matchup evidence validation and conservative scoring gate
+- [x] Next-pick recommendation logic with evidence coverage gates
+- [x] Team-synergy evidence component (kept separate from matchup scoring)
+- [x] Map-geometry profile validation and descriptive context
+- [ ] Calibrated combined model, match import, and analytics reporting
 
 The project is intentionally being built in small, verifiable steps. No match outcomes, pick statistics, or meta claims are fabricated.
 
-## Draft engine v0.1
+## Draft engine
 
-The initial engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. It intentionally returns `score: null` until verified matchup evidence is available. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md). Run tests with `npm test` (Node.js 20+).
+The engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. Matchup scoring is gated on complete, unambiguous, verified Ranked evidence. Next-pick recommendations use the same conservative evidence policy. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md) and [docs/RECOMMENDATIONS.md](docs/RECOMMENDATIONS.md). Run tests with `npm test` (Node.js 20+).
+
+## Team synergy and map geometry
+
+Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` starts empty until verified map/mode profiles are reviewed. See [docs/SYNERGY.md](docs/SYNERGY.md) and [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md).
 
 ## Matchup evidence
 
