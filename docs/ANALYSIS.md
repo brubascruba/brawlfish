@@ -4,7 +4,7 @@ BrawlFish combines structural validation with the verified Ranked matchup eviden
 
 ## API
 
-`analyzeDraft(draft, playerPool, evidenceRecords, mapProfiles, brawlerProfiles)` is exported from `src/draft/analyze.js`. The fourth and fifth arguments are optional and default to empty profile lists.
+`analyzeDraft(draft, playerPool, evidenceRecords, mapProfiles, brawlerProfiles, mapFitRules)` is exported from `src/draft/analyze.js`. The fourth and fifth arguments are optional and default to empty profile lists.
 
 The result includes:
 - `context`: a separate, non-scoring interpretation of pick timing, opening/closing pick ownership, and bans that remove brawlers from the configured player pool.
@@ -43,3 +43,12 @@ The result includes `brawler_profiles`, which attaches only active, verified,
 trait-level records to the six selected picks. Missing profiles remain missing;
 contradictory verified values are reported. This context is descriptive and
 does not alter matchup scoring, synergy, or map geometry.
+
+## Qualitative map-fit integration
+
+The optional sixth argument supplies reviewed map-fit rules. The result includes
+`map_fit`, which joins exact verified brawler trait values to exact map-geometry
+feature levels. It reports per-brawler qualitative findings only. Missing
+geometry or brawler context, missing rules, and contradictory rules are
+explicitly surfaced. Map-fit findings never alter matchup scores or create a
+pick ranking. See `docs/MAP_FIT.md`.
