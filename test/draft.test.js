@@ -10,12 +10,12 @@ const draft = {
   userTeam: "user",
   bans: ["bull"],
   picks: [
-    { team: "user", brawler: "Chester" },
-    { team: "opponent", brawler: "enemy-a" },
-    { team: "opponent", brawler: "enemy-b" },
-    { team: "user", brawler: "colt" },
-    { team: "user", brawler: "frank" },
-    { team: "opponent", brawler: "enemy-c" }
+    { step: 1, team: "user", brawler: "Chester" },
+    { step: 2, team: "opponent", brawler: "enemy-a" },
+    { step: 3, team: "opponent", brawler: "enemy-b" },
+    { step: 4, team: "user", brawler: "colt" },
+    { step: 5, team: "user", brawler: "frank" },
+    { step: 6, team: "opponent", brawler: "enemy-c" }
   ]
 };
 
