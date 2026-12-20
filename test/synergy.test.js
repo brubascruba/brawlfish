@@ -43,10 +43,16 @@ test("ignores evidence for another map or mode",()=>{
  assert.equal(r.status,"insufficient_synergy_data");
 });
 test("rejects a team without exactly three distinct picks",()=>{
- const r=evaluateTeamSynergy({...draft,picks:draft.picks.slice(0,5)},[]);
+ const r=evaluateTeamSynergy({...draft,picks:draft.picks.slice(0,4)},[]);
  assert.equal(r.status,"invalid_team"); assert.equal(r.score,null);
 });
 test("never merges synergy score into matchup score implicitly",()=>{
  const r=evaluateTeamSynergy(draft,[ev("Chester","frank",1),ev("Chester","stu",1),ev("frank","stu",1)]);
  assert.ok(r.rationale.some(x=>x.includes("separate synergy component")));
+});
+
+test("requires exact map and mode context", () => {
+  const result = evaluateTeamSynergy({ ...draft, map: "" }, []);
+  assert.equal(result.status, "invalid_input");
+  assert.equal(result.score, null);
 });
