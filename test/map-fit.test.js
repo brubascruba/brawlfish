@@ -58,3 +58,13 @@ test("rejects malformed inputs",()=>{
   assert.equal(analyzeMapFit(null,mapGeometry,brawlerContext,[]).status,"invalid_input");
   assert.equal(analyzeMapFit({},mapGeometry,{},[]).status,"insufficient_context");
 });
+
+test("rejects trait names and values outside the brawler profile schema",()=>{
+  assert.equal(validateMapFitRule(rule({trait:"unknown_trait"})).valid,false);
+  assert.equal(validateMapFitRule(rule({trait:"range_class",trait_value:"teleport"})).valid,false);
+});
+test("rejects geometry supplied for a different map or mode",()=>{
+  const otherMap={...mapGeometry,map_context:{...mapGeometry.map_context,map:"Different Map"}};
+  const result=analyzeMapFit({map:"Example Map",mode:"Gem Grab"},otherMap,brawlerContext,[rule()]);
+  assert.equal(result.status,"insufficient_context");
+});
