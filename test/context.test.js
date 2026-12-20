@@ -42,7 +42,7 @@ test("identifies opening and closing pick ownership when opponent picks first", 
 });
 
 test("reports only bans that remove configured pool brawlers", () => {
-  const result = analyzeDraftContext(makeDraft(), ["Chester", "colt"]);
+  const result = analyzeDraftContext(makeDraft(), ["Chester", "frank", "stu"]);
   assert.deepEqual(result.ban_impact.user_pool_brawlers_banned, ["Chester"]);
   assert.equal(result.ban_impact.count, 1);
 });
