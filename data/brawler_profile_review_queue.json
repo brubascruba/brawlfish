@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-20",
+  "description": "Provisional source-backed brawler identity and official class review queue. This is not the production trait registry and is not consumed by the draft engine.",
+  "source": {
+    "name": "BrawlAPI",
+    "url": "https://api.brawlapi.com/v1/brawlers",
+    "documentation_url": "https://brawlapi.com/",
+    "source_note": "The API documents its brawler list as game-data-derived and exposes exact brawler names, IDs, classes, gadgets, and star-power descriptions. BrawlFish records only the identity and class fields reviewed in this queue."
+  },
+  "policy": {
+    "engine_eligible": false,
+    "review_status": "needs_human_review",
+    "confidence": "provisional",
+    "use": "Identity cross-check and candidate official game-class annotation only.",
+    "excluded_inferences": [
+      "range_class",
+      "mobility",
+      "wall_interaction",
+      "bush_interaction",
+      "area_control",
+      "objective_pressure",
+      "survivability",
+      "map_fit",
+      "draft_strength"
+    ]
+  },
+  "class_mapping": {
+    "Damage Dealer": "damage",
+    "Tank": "tank",
+    "Marksman": "sniper",
+    "Artillery": "thrower",
+    "Controller": "controller",
+    "Assassin": "assassin",
+    "Support": "support"
+  },
+  "confirmed_candidates": [
+    {
+      "brawler": "Chester",
+      "brawler_id": 16000063,
+      "game_class": "Damage Dealer",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "damage",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Colt",
+      "brawler_id": 16000001,
+      "game_class": "Damage Dealer",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "damage",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Najia",
+      "brawler_id": 16000103,
+      "game_class": "Damage Dealer",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "damage",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Meeple",
+      "brawler_id": 16000089,
+      "game_class": "Controller",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "controller",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Frank",
+      "brawler_id": 16000020,
+      "game_class": "Tank",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "tank",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Stu",
+      "brawler_id": 16000045,
+      "game_class": "Assassin",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "assassin",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Bull",
+      "brawler_id": 16000002,
+      "game_class": "Tank",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "tank",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Gus",
+      "brawler_id": 16000061,
+      "game_class": "Support",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "support",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Gene",
+      "brawler_id": 16000021,
+      "game_class": "Controller",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "controller",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Lumi",
+      "brawler_id": 16000091,
+      "game_class": "Damage Dealer",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "damage",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Tick",
+      "brawler_id": 16000022,
+      "game_class": "Artillery",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "thrower",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Dynamike",
+      "brawler_id": 16000009,
+      "game_class": "Artillery",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "thrower",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Mico",
+      "brawler_id": 16000075,
+      "game_class": "Assassin",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "assassin",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Bo",
+      "brawler_id": 16000014,
+      "game_class": "Controller",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "controller",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Pierce",
+      "brawler_id": 16000099,
+      "game_class": "Marksman",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "sniper",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    },
+    {
+      "brawler": "Leon",
+      "brawler_id": 16000023,
+      "game_class": "Assassin",
+      "candidate_trait": {
+        "trait": "role_tags",
+        "value": "assassin",
+        "source_name": "BrawlAPI brawler game-data record",
+        "source_url": "https://api.brawlapi.com/v1/brawlers",
+        "retrieved_at": "2026-12-20",
+        "scope": "game_reference",
+        "confidence": "provisional",
+        "status": "needs_human_review"
+      },
+      "review_status": "needs_human_review",
+      "engine_eligible": false
+    }
+  ],
+  "pending_identity_checks": [
+    {
+      "player_pool_name": "thunderfrogs",
+      "reason": "No exact canonical brawler-name match established; do not map to a similarly named brawler or skin."
+    },
+    {
+      "player_pool_name": "Otis",
+      "reason": "Exact API record and class not yet captured in this review batch."
+    },
+    {
+      "player_pool_name": "Janet",
+      "reason": "Exact API record and class not yet captured in this review batch."
+    },
+    {
+      "player_pool_name": "Edgar",
+      "reason": "Exact API record and class not yet captured in this review batch."
+    },
+    {
+      "player_pool_name": "Draco",
+      "reason": "Exact API record and class not yet captured in this review batch."
+    }
+  ]
+}
