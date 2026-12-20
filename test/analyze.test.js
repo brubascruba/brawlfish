@@ -129,3 +129,33 @@ test("keeps matchup score unchanged when brawler profiles are missing", () => {
   assert.equal(result.brawler_profiles.status, "insufficient_brawler_data");
   assert.equal(result.score, 5);
 });
+
+const mapFitRule = {
+  rule_id: "FIT-ANALYSIS-TEST",
+  trait: "range_class",
+  trait_value: "medium",
+  geometry_feature: "open_sightlines",
+  geometry_level: 3,
+  effect: "supports",
+  rationale: "Synthetic fixture only; not a real map-fit claim.",
+  scope: "expert_review",
+  confidence: "verified",
+  status: "active",
+  source_name: "Synthetic fixture",
+  source_url: "https://example.com/map-fit",
+  retrieved_at: "2026-12-20T00:00:00Z"
+};
+
+test("integrates qualitative map fit without changing matchup score", () => {
+  const result = analyzeDraft(draft, [], evidence, [mapProfile], [brawlerProfile], [mapFitRule]);
+  assert.equal(result.map_fit.status, "partial");
+  assert.equal(result.map_fit.map_fit[0].findings[0].effect, "supports");
+  assert.equal(result.score, 5);
+  assert.equal("score" in result.map_fit, false);
+});
+
+test("withholds map fit when geometry or reviewed rules are missing", () => {
+  const result = analyzeDraft(draft, [], evidence, [], [brawlerProfile], []);
+  assert.equal(result.map_fit.status, "insufficient_context");
+  assert.equal(result.score, 5);
+});
