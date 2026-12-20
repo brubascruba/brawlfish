@@ -66,3 +66,37 @@ test("rejects structurally invalid drafts", () => {
   assert.equal(result.status, "invalid_draft");
   assert.equal(result.score, null);
 });
+
+const mapProfile = {
+  profile_id: "MAP-TEST",
+  map: "Example Map",
+  mode: "Gem Grab",
+  scope: "game_reference",
+  confidence: "verified",
+  status: "active",
+  geometry: {
+    open_sightlines: 3,
+    wall_density: 1,
+    bush_density: 2,
+    water_barriers: 0,
+    choke_points: 2,
+    destructible_cover: 1,
+    lane_structure: "open"
+  },
+  source_name: "Synthetic fixture",
+  source_url: "https://example.com/map",
+  retrieved_at: "2026-12-20T00:00:00Z"
+};
+
+test("includes descriptive map geometry when an exact verified profile exists", () => {
+  const result = analyzeDraft(draft, [], evidence, [mapProfile]);
+  assert.equal(result.map_geometry.status, "available");
+  assert.equal(result.map_geometry.map_context.geometry.open_sightlines, 3);
+  assert.equal(result.score, 5);
+});
+
+test("keeps matchup score independent when map geometry is missing", () => {
+  const result = analyzeDraft(draft, [], evidence, []);
+  assert.equal(result.map_geometry.status, "insufficient_map_data");
+  assert.equal(result.score, 5);
+});
