@@ -4,7 +4,7 @@ BrawlFish combines structural validation with the verified Ranked matchup eviden
 
 ## API
 
-`analyzeDraft(draft, playerPool, evidenceRecords, mapProfiles)` is exported from `src/draft/analyze.js`. The fourth argument is optional and defaults to an empty map-profile list.
+`analyzeDraft(draft, playerPool, evidenceRecords, mapProfiles, brawlerProfiles)` is exported from `src/draft/analyze.js`. The fourth and fifth arguments are optional and default to empty profile lists.
 
 The result includes:
 - `context`: a separate, non-scoring interpretation of pick timing, opening/closing pick ownership, and bans that remove brawlers from the configured player pool.
