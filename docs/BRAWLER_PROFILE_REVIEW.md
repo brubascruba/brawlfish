@@ -22,9 +22,9 @@ Sixteen exact player-pool names have a captured BrawlAPI identity and game-class
 candidate in this batch: Chester, Colt, Najia, Meeple, Frank, Stu, Bull, Gus,
 Gene, Lumi, Tick, Dynamike, Mico, Bo, Pierce, and Leon.
 
-Otis, Janet, Edgar, and Draco remain in the pending capture list. The player
-entry `thunderfrogs` remains unresolved; it must not be guessed to mean a
-brawler, skin, or other similarly named entity.
+Otis, Janet, Edgar, and Draco remain in the pending capture list. The user clarified that the player entry `thunderfrogs` means the localized/display name
+`громожабы`. Its canonical English brawler identity and game-data ID are still
+unverified, so the queue preserves the user wording without guessing a match.
 
 ## Source
 
