@@ -7,6 +7,7 @@ BrawlFish combines structural validation with the verified Ranked matchup eviden
 `analyzeDraft(draft, playerPool, evidenceRecords)` is exported from `src/draft/analyze.js`.
 
 The result includes:
+- `context`: a separate, non-scoring interpretation of pick timing, opening/closing pick ownership, and bans that remove brawlers from the configured player pool.
 - `status`: `invalid_draft`, `insufficient_matchup_data`, or `scored`
 - `score`: numeric value from -10 to +10, or `null`
 - `coverage`: covered opposing pick pairs versus all possible opposing pick pairs
