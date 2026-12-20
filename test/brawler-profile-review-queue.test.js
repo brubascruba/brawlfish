@@ -25,6 +25,9 @@ test("review queue contains only provisional, non-engine-eligible class candidat
 test("ambiguous and not-yet-reviewed pool names remain explicit", () => {
   const pending = new Set(queue.pending_identity_checks.map(item => item.player_pool_name.toLowerCase()));
   assert.ok(pending.has("thunderfrogs"));
+  const thunderfrogs = queue.pending_identity_checks.find(item => item.player_pool_name.toLowerCase() === "thunderfrogs");
+  assert.equal(thunderfrogs.user_confirmed_localized_name, "громожабы");
+  assert.match(thunderfrogs.reason, /canonical English brawler identity.*unverified/i);
   assert.ok(profile.player_profile.brawlers.some(name => name.toLowerCase() === "thunderfrogs"));
   assert.ok(pending.has("otis"));
   assert.ok(pending.has("janet"));
