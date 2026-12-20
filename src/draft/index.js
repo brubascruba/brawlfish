@@ -35,7 +35,7 @@ export function validateDraft(draft, playerPool = []) {
         errors.push(`Pick ${index + 1} must be an object.`);
         return;
       }
-      if (pick.step !== undefined && pick.step !== index + 1) errors.push(`Pick ${index + 1} must have step ${index + 1}.`);
+      if (pick.step !== index + 1) errors.push(`Pick ${index + 1} must have step ${index + 1}.`);
       if (pick.team !== expected[index]) errors.push(`Pick ${index + 1} must belong to team "${expected[index]}".`);
       if (!nonEmpty(pick.brawler)) {
         errors.push(`Pick ${index + 1} needs a brawler name.`);
