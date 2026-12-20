@@ -19,16 +19,25 @@ The project is intentionally being built in small, verifiable steps. No match ou
 
 The initial engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. It intentionally returns `score: null` until verified matchup evidence is available. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md). Run tests with `npm test` (Node.js 20+).
 
+## Matchup evidence
+
+The provenance-first registry lives in `data/matchup_evidence.json`. It is intentionally empty until map/mode matchup observations have been reviewed and source metadata has been recorded. Only active, verified Ranked evidence is eligible for lookup; professional esports data is kept separate. See [docs/MATCHUP_EVIDENCE.md](docs/MATCHUP_EVIDENCE.md).
+
 ## Repository layout
 
 ```text
 data/
   brawlfish.json       # Player profile, draft methodology, match store, statistics placeholders
 src/draft/index.js   # Draft validation and conservative evaluation contract
-test/draft.test.js   # Node built-in tests
+src/draft/evidence.js # Evidence validation and exact matchup lookup
+test/draft.test.js   # Draft validation tests
+test/evidence.test.js # Evidence registry tests
 docs/
   DATA_SOURCES.md     # Source reliability, access constraints, and integration plan
   DRAFT_ENGINE.md     # Draft engine contract and limitations
+  MATCHUP_EVIDENCE.md # Evidence schema and provenance policy
+data/
+  matchup_evidence.json # Curated matchup evidence registry (starts empty)
 package.json         # Node test command
 README.md
 ```
