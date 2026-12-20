@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import dataset from "../data/ranked_map_pool_2026-12-20.json" with { type:"json" };
+import { readFileSync } from "node:fs";
+const dataset = JSON.parse(readFileSync(new URL("../data/ranked_map_pool_2026-12-20.json", import.meta.url), "utf8"));
 import { validateRankedMapPool, isRankedMap, getRankedMapsForMode, CORE_RANKED_MODES } from "../src/draft/ranked-map-pool.js";
 
 test("current snapshot contains the six core Ranked modes and 24 maps", () => {
