@@ -1,13 +1,14 @@
 import { validateDraft } from "./index.js";
 import { findDraftEvidence } from "./evidence.js";
 import { analyzeDraftContext } from "./context.js";
+import { analyzeMapGeometry } from "./map-geometry.js";
 
 /**
  * Analyze a complete draft against the verified Ranked evidence registry.
  * Scores are withheld unless every user-vs-opponent pick pair has exactly
  * one unambiguous evidence value for the exact map and mode.
  */
-export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
+export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapProfiles = []) {
   const validation = validateDraft(draft, playerPool);
 
   if (!validation.valid) {
@@ -17,6 +18,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
       scale: [-10, 10],
       validation,
       context: analyzeDraftContext(draft, playerPool),
+      map_geometry: analyzeMapGeometry(draft, mapProfiles),
       coverage: { possible_pairs: 0, covered_pairs: 0, ratio: 0 },
       evidence: [],
       conflicts: [],
@@ -65,6 +67,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
     scale: [-10, 10],
     validation,
     context,
+    map_geometry: analyzeMapGeometry(draft, mapProfiles),
     coverage: {
       possible_pairs: possiblePairs,
       covered_pairs: coveredPairs,
