@@ -32,6 +32,10 @@ The dated core 3v3 Ranked map pool is recorded in `data/ranked_map_pool_2026-12-
 
 The current 24-map Season 52 pool has a separate visual review queue in `data/map_geometry_review_queue.json`. Its map-layout asset references and first-pass geometry notes are explicitly provisional and are not consumed by the draft engine. Production geometry remains in `data/map_geometry.json` and must stay empty for any map that has not passed human review against the current in-game layout. See [docs/MAP_GEOMETRY_REVIEW.md](docs/MAP_GEOMETRY_REVIEW.md).
 
+## Brawler profile review
+
+The provisional identity and game-class review queue is in `data/brawler_profile_review_queue.json`. It records source-backed candidate classes separately from the production trait registry; all candidates remain non-engine-eligible pending human review. The ambiguous `thunderfrogs` entry is deliberately unresolved. See [docs/BRAWLER_PROFILE_REVIEW.md](docs/BRAWLER_PROFILE_REVIEW.md).
+
 ## Team synergy and map geometry
 
 Team synergy is evaluated in a separate evidence registry and is not automatically added to matchup scores. Map geometry is currently a descriptive, source-backed context component; it does not rank brawlers or produce a draft score. The map profile registry in `data/map_geometry.json` and brawler trait registry in `data/brawler_profiles.json` start empty until verified records are reviewed. Brawler traits are descriptive only and never change numeric scores. Map-fit rules join verified traits to exact map features as qualitative expert-review context only; the rule registry in `data/map_fit_rules.json` starts empty and does not change numeric scores. See [docs/SYNERGY.md](docs/SYNERGY.md), [docs/MAP_GEOMETRY.md](docs/MAP_GEOMETRY.md), and [docs/BRAWLER_PROFILES.md](docs/BRAWLER_PROFILES.md), and [docs/MAP_FIT.md](docs/MAP_FIT.md).
