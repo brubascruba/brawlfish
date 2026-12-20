@@ -1,0 +1,91 @@
+{
+  "dataset": "BrawlFish Ranked map pool snapshot",
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-20",
+  "season": "Ranked Season 52",
+  "scope": "ranked_3v3",
+  "maps_per_mode": 4,
+  "modes": [
+    {
+      "mode": "Gem Grab",
+      "maps": [
+        "Double Swoosh",
+        "Gem Fort",
+        "Hard Rock Mine",
+        "Undermine"
+      ]
+    },
+    {
+      "mode": "Brawl Ball",
+      "maps": [
+        "Center Stage",
+        "Pinball Dreams",
+        "Sneaky Fields",
+        "Triple Dribble"
+      ]
+    },
+    {
+      "mode": "Hot Zone",
+      "maps": [
+        "Dueling Beetles",
+        "Open Business",
+        "Parallel Plays",
+        "Ring of Fire"
+      ]
+    },
+    {
+      "mode": "Heist",
+      "maps": [
+        "Bridge Too Far",
+        "Hot Potato",
+        "Kaboom Canyon",
+        "Safe Zone"
+      ]
+    },
+    {
+      "mode": "Bounty",
+      "maps": [
+        "Dry Season",
+        "Hideout",
+        "Layer Cake",
+        "Shooting Star"
+      ]
+    },
+    {
+      "mode": "Knockout",
+      "maps": [
+        "Belle's Rock",
+        "Flaring Phoenix",
+        "New Horizons",
+        "Out in the Open"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "BrawlZone Ranked Season 52",
+      "url": "https://brawlzone.net/ranked",
+      "retrieved_at": "2026-12-20",
+      "role": "Current season map pool; cross-checked against the other current-season guide."
+    },
+    {
+      "name": "TrophyCoach December 2026 Ranked map guide",
+      "url": "https://trophycoach.com/brawl-stars/guides/best-brawlers-by-mode",
+      "retrieved_at": "2026-12-20",
+      "role": "Independent cross-check of all 24 maps and current Ranked season context."
+    },
+    {
+      "name": "Supercell November 2026 release notes",
+      "url": "https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/",
+      "retrieved_at": "2026-12-20",
+      "role": "Official confirmation of the November community-map additions; not used alone to infer the active Ranked pool."
+    }
+  ],
+  "policy": {
+    "source_scope": "Current 3v3 Ranked season pool only; not Trophy rotation or temporary event modes.",
+    "mode_coverage": "Gem Grab, Brawl Ball, Hot Zone, Heist, Bounty, Knockout.",
+    "no_geometry_inference": true,
+    "no_brawler_recommendations_inferred": true,
+    "refresh_after_season_rotation": true
+  }
+}
