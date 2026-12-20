@@ -4,24 +4,32 @@ BrawlFish is a draft-analysis project for Brawl Stars Ranked. Its goal is to eva
 
 ## Project status
 
-**Stage:** data foundation
+**Stage:** draft validation engine v0.1
 
 - [x] Initial player profile and match database
 - [x] Draft evaluation scale and match record contract
 - [ ] Source adapters
-- [ ] Draft evaluation engine
-- [ ] Match import and validation
+- [x] Draft structure validation engine (v0.1; numeric matchup scoring pending)
+- [ ] Match import and analytics
 - [ ] Analytics and reporting
 
 The project is intentionally being built in small, verifiable steps. No match outcomes, pick statistics, or meta claims are fabricated.
+
+## Draft engine v0.1
+
+The initial engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. It intentionally returns `score: null` until verified matchup evidence is available. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md). Run tests with `npm test` (Node.js 20+).
 
 ## Repository layout
 
 ```text
 data/
   brawlfish.json       # Player profile, draft methodology, match store, statistics placeholders
+src/draft/index.js   # Draft validation and conservative evaluation contract
+test/draft.test.js   # Node built-in tests
 docs/
   DATA_SOURCES.md     # Source reliability, access constraints, and integration plan
+  DRAFT_ENGINE.md     # Draft engine contract and limitations
+package.json         # Node test command
 README.md
 ```
 
