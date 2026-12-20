@@ -1,5 +1,6 @@
 import { validateDraft } from "./index.js";
 import { findDraftEvidence } from "./evidence.js";
+import { analyzeDraftContext } from "./context.js";
 
 /**
  * Analyze a complete draft against the verified Ranked evidence registry.
@@ -15,6 +16,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
       score: null,
       scale: [-10, 10],
       validation,
+      context: analyzeDraftContext(draft, playerPool),
       coverage: { possible_pairs: 0, covered_pairs: 0, ratio: 0 },
       evidence: [],
       conflicts: [],
@@ -22,6 +24,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
     };
   }
 
+  const context = analyzeDraftContext(draft, playerPool);
   const lookup = findDraftEvidence(draft, evidenceRecords);
   const byPair = new Map();
 
@@ -61,6 +64,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = []) {
     score,
     scale: [-10, 10],
     validation,
+    context,
     coverage: {
       possible_pairs: possiblePairs,
       covered_pairs: coveredPairs,
