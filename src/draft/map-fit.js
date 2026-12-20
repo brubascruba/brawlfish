@@ -1,3 +1,5 @@
+import { BRAWLER_TRAIT_VALUES } from "./brawler-profiles.js";
+
 const EFFECTS = ["supports","constrains","situational"];
 const GEOMETRY_LEVELS = [0,1,2,3];
 const GEOMETRY_FEATURES = [
@@ -14,6 +16,11 @@ export function validateMapFitRule(rule) {
     if (typeof rule[field] !== "string" || !rule[field].trim()) {
       errors.push(`${field} is required and must be a non-empty string.`);
     }
+  }
+  if (!Object.hasOwn(BRAWLER_TRAIT_VALUES, rule.trait)) {
+    errors.push("trait is not a supported brawler trait.");
+  } else if (!BRAWLER_TRAIT_VALUES[rule.trait].includes(rule.trait_value)) {
+    errors.push("trait_value is invalid for the selected brawler trait.");
   }
   if (typeof rule.geometry_level !== "number" || !GEOMETRY_LEVELS.includes(rule.geometry_level)) {
     errors.push("geometry_level must be an integer from 0 to 3.");
@@ -54,6 +61,9 @@ export function analyzeMapFit(draft, mapGeometry, brawlerContext, rules = []) {
   }
   if (mapGeometry.status !== "available" || !mapGeometry.map_context) {
     return {status:"insufficient_context",map_fit:[],conflicts:[],errors:["Verified map geometry is required before evaluating map fit."]};
+  }
+  if (mapGeometry.map_context.map !== draft.map || mapGeometry.map_context.mode !== draft.mode) {
+    return {status:"insufficient_context",map_fit:[],conflicts:[],errors:["Map geometry must match the exact draft map and mode."]};
   }
   if (!["available","partial","conflict"].includes(brawlerContext.status) || !Array.isArray(brawlerContext.brawlers)) {
     return {status:"insufficient_context",map_fit:[],conflicts:[],errors:["Valid brawler-profile context is required before evaluating map fit."]};
