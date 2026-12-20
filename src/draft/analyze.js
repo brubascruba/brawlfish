@@ -3,13 +3,14 @@ import { findDraftEvidence } from "./evidence.js";
 import { analyzeDraftContext } from "./context.js";
 import { analyzeMapGeometry } from "./map-geometry.js";
 import { analyzeBrawlerProfiles } from "./brawler-profiles.js";
+import { analyzeMapFit } from "./map-fit.js";
 
 /**
  * Analyze a complete draft against the verified Ranked evidence registry.
  * Scores are withheld unless every user-vs-opponent pick pair has exactly
  * one unambiguous evidence value for the exact map and mode.
  */
-export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapProfiles = [], brawlerProfiles = []) {
+export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapProfiles = [], brawlerProfiles = [], mapFitRules = []) {
   const validation = validateDraft(draft, playerPool);
 
   if (!validation.valid) {
@@ -21,6 +22,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapPr
       context: analyzeDraftContext(draft, playerPool),
       map_geometry: analyzeMapGeometry(draft, mapProfiles),
       brawler_profiles: analyzeBrawlerProfiles(draft, brawlerProfiles),
+      map_fit: analyzeMapFit(draft, analyzeMapGeometry(draft, mapProfiles), analyzeBrawlerProfiles(draft, brawlerProfiles), mapFitRules),
       coverage: { possible_pairs: 0, covered_pairs: 0, ratio: 0 },
       evidence: [],
       conflicts: [],
@@ -71,6 +73,7 @@ export function analyzeDraft(draft, playerPool = [], evidenceRecords = [], mapPr
     context,
     map_geometry: analyzeMapGeometry(draft, mapProfiles),
     brawler_profiles: analyzeBrawlerProfiles(draft, brawlerProfiles),
+    map_fit: analyzeMapFit(draft, analyzeMapGeometry(draft, mapProfiles), analyzeBrawlerProfiles(draft, brawlerProfiles), mapFitRules),
     coverage: {
       possible_pairs: possiblePairs,
       covered_pairs: coveredPairs,
