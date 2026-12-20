@@ -86,3 +86,25 @@ test("rejects malformed partial draft sequences", () => {
   const result = rankNextPickCandidates(changed, pool, []);
   assert.equal(result.status, "invalid_draft");
 });
+
+test("rejects duplicate player-pool entries", () => {
+  const result = rankNextPickCandidates(draft, [...pool, "frank"], []);
+  assert.equal(result.status, "invalid_draft");
+  assert.ok(result.errors.some(x => x.includes("duplicate brawler names")));
+});
+
+test("rejects non-array evidence input instead of throwing", () => {
+  const result = rankNextPickCandidates(draft, pool, null);
+  assert.equal(result.status, "invalid_draft");
+  assert.ok(result.errors.some(x => x.includes("evidenceRecords must be an array")));
+});
+
+test("does not score evidence outside the exact map and mode", () => {
+  const wrongContext = [
+    { ...record("frank", "colt", 2), map: "Different Map" },
+    { ...record("frank", "gus", 2), mode: "Knockout" }
+  ];
+  const result = rankNextPickCandidates(draft, pool, wrongContext);
+  assert.equal(result.status, "insufficient_matchup_data");
+  assert.deepEqual(result.recommendations, []);
+});
