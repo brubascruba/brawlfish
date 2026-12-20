@@ -1,0 +1,122 @@
+{
+  "database": "BrawlFish",
+  "version": "1.0.0",
+  "created_at": "2026-12-20",
+  "player_profile": {
+    "rank": "Legendary",
+    "region": "Europe",
+    "power_level": 11,
+    "brawlers": [
+      "Chester",
+      "thunderfrogs",
+      "colt",
+      "najia",
+      "Meeple",
+      "frank",
+      "stu",
+      "bull",
+      "gus",
+      "jene",
+      "lumi",
+      "tik",
+      "dynamike",
+      "mico",
+      "bow",
+      "pierce",
+      "leon",
+      "otis",
+      "janet",
+      "edgar",
+      "draco"
+    ],
+    "names_to_verify": [
+      "thunderfrogs",
+      "najia",
+      "jene",
+      "lumi",
+      "tik",
+      "pierce"
+    ],
+    "notes": "Names are preserved exactly as provided. Ambiguous names must be verified before mapping to canonical game entities."
+  },
+  "draft_methodology": {
+    "pick_order": [1, 2, 2, 1],
+    "evaluation": {
+      "minimum": -10,
+      "maximum": 10,
+      "positive_meaning": "Advantage for the user's team",
+      "negative_meaning": "Advantage for the opposing team",
+      "tags": {
+        "!!": "Exceptional pick",
+        "!": "Strong pick",
+        "?!": "Risky or questionable pick",
+        "?": "Draft mistake",
+        "??": "Serious draft mistake"
+      }
+    },
+    "factors": [
+      "game_mode",
+      "map_geometry",
+      "first_pick_and_last_pick",
+      "current_meta",
+      "team_synergy",
+      "counter_picks",
+      "remaining_brawlers",
+      "player_pool_constraints"
+    ],
+    "rules": [
+      "Recommend practical picks and substitutions only from player_profile.brawlers.",
+      "Meta options outside the player's pool may be mentioned only as theoretical references and must be labeled as unavailable.",
+      "Separate verified source data from expert evaluation.",
+      "Never invent bans, picks, match results, statistics, or map information.",
+      "Ask for missing draft context instead of assuming it."
+    ]
+  },
+  "match_schema": {
+    "required_fields": [
+      "match_id",
+      "mode",
+      "map",
+      "first_pick_team",
+      "user_team",
+      "user_slot",
+      "bans",
+      "pick_order",
+      "result",
+      "key_mistake"
+    ],
+    "pick_order_item": {
+      "step": "integer",
+      "team": "user|opponent",
+      "brawler": "string",
+      "eval": "number (-10 to 10)",
+      "tag": "!!|!|?!|?|??|null"
+    },
+    "result_values": ["win", "loss", "unknown"]
+  },
+  "matches": [],
+  "statistics": {
+    "total_matches": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate": null,
+    "brawler_statistics": {},
+    "map_statistics": {},
+    "mode_statistics": {},
+    "counter_pick_statistics": {}
+  },
+  "data_sources": {
+    "supercell_api": {
+      "status": "planned",
+      "purpose": "Official game data where supported by the API"
+    },
+    "brawlzone": {
+      "status": "unverified",
+      "purpose": "Potential map and mode meta source; API availability and terms must be verified before integration"
+    },
+    "liquipedia": {
+      "status": "planned",
+      "purpose": "Professional scene, tournaments, teams, and results; must not be mixed with Ranked statistics"
+    }
+  }
+}
