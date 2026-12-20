@@ -30,7 +30,9 @@ function pairKey(a,b) { return [a,b].sort((x,y)=>x.localeCompare(y)).join("::");
  */
 export function evaluateTeamSynergy(draft, evidenceRecords = []) {
   if (!draft || typeof draft !== "object" || !Array.isArray(draft.picks) ||
-      !["user","opponent"].includes(draft.userTeam) || !Array.isArray(evidenceRecords)) {
+      !["user","opponent"].includes(draft.userTeam) || !Array.isArray(evidenceRecords) ||
+      typeof draft.map !== "string" || !draft.map.trim() ||
+      typeof draft.mode !== "string" || !draft.mode.trim()) {
     return { status:"invalid_input", score:null, expected_pairs:0, covered_pairs:0, pairs:[], conflicts:[], errors:["A draft, userTeam, picks, and evidence array are required."] };
   }
   const userPicks = draft.picks.filter(p => p && p.team === draft.userTeam).map(p=>p.brawler);
