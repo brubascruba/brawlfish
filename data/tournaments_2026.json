@@ -1,0 +1,69 @@
+{
+  "dataset": "BrawlFish recent professional events",
+  "version": "1.0.0",
+  "cutoff_date": "2026-10-20",
+  "snapshot_date": "2026-12-20",
+  "events": [
+    {
+      "event_id": "BSC-WF-2026",
+      "name": "Brawl Stars World Finals 2026",
+      "start_date": "2026-11-20",
+      "end_date": "2026-11-22",
+      "location": "Tokyo, Japan",
+      "tier": "World Championship",
+      "teams": 12,
+      "winner": "NAVI",
+      "runner_up": "FUT Esports",
+      "grand_final": "NAVI 4-3 FUT Esports",
+      "podium": [
+        "NAVI",
+        "FUT Esports",
+        "Team Elektros"
+      ],
+      "sources": [
+        {
+          "name": "Supercell event guide",
+          "url": "https://supercell.com/brawlstars/en/blog/esports/your-guide-to-the-biggest-brawl-stars-world-finals-ever-/"
+        },
+        {
+          "name": "Esports.gg results and map/mode recap",
+          "url": "https://esports.gg/news/mobile/brawl-stars-world-finals-2026-results/"
+        },
+        {
+          "name": "Liquipedia event page",
+          "url": "https://liquipedia.net/brawlstars/Brawl_Stars_World_Finals/2026"
+        }
+      ],
+      "available_draft_data": "Match results and some map/mode set sequences",
+      "unavailable_draft_data": "A complete verified pick/ban log with every brawler selection was not established from the sources checked.",
+      "analysis_policy": "Use as professional_esports context only. Do not mix with Ranked tier or win-rate calculations."
+    },
+    {
+      "event_id": "BSEN-CI-2026",
+      "name": "BSEN Champions Invitational 2026",
+      "date": "2026-11-15",
+      "tier": "B-Tier",
+      "winner": "FUT Esports",
+      "runner_up": "HMBLE",
+      "source": "https://liquipedia.net/brawlstars/Portal:Tournaments",
+      "note": "Recent event listing; no reliable detailed pick/ban dataset captured in this snapshot."
+    }
+  ],
+  "additional_context": [
+    {
+      "name": "Brawl Stars Championship 2026",
+      "date_range": "2026-10-17/2026-10-18",
+      "event": "Last Chance Qualifier",
+      "winner": "NAVI",
+      "runner_up": "Team Heretics",
+      "source": "https://liquipedia.net/brawlstars/Brawl_Stars_Championship/2026",
+      "note": "Inside the two-month window; qualifier rather than a separate World Finals event."
+    }
+  ],
+  "policy": {
+    "only_events_on_or_after_cutoff": true,
+    "professional_esports_separate_from_ranked": true,
+    "no_inferred_brawler_picks": true,
+    "no_pairwise_matchup_evidence_from_event_results_alone": true
+  }
+}
