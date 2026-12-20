@@ -100,3 +100,32 @@ test("keeps matchup score independent when map geometry is missing", () => {
   assert.equal(result.map_geometry.status, "insufficient_map_data");
   assert.equal(result.score, 5);
 });
+
+const brawlerProfile = {
+  profile_id: "PROFILE-TEST",
+  brawler: "Chester",
+  traits: [{
+    trait: "range_class",
+    value: "medium",
+    source_name: "Synthetic fixture",
+    source_url: "https://example.com/brawler",
+    retrieved_at: "2026-12-20T00:00:00Z",
+    scope: "game_reference",
+    confidence: "verified",
+    status: "active"
+  }]
+};
+
+test("includes sourced brawler traits as separate descriptive context", () => {
+  const result = analyzeDraft(draft, [], evidence, [], [brawlerProfile]);
+  assert.equal(result.brawler_profiles.status, "partial");
+  assert.equal(result.brawler_profiles.brawlers[0].traits.range_class.value, "medium");
+  assert.equal(result.score, 5);
+  assert.equal("score" in result.brawler_profiles, false);
+});
+
+test("keeps matchup score unchanged when brawler profiles are missing", () => {
+  const result = analyzeDraft(draft, [], evidence, [], []);
+  assert.equal(result.brawler_profiles.status, "insufficient_brawler_data");
+  assert.equal(result.score, 5);
+});
