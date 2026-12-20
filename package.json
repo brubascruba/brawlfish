@@ -1,0 +1,13 @@
+{
+  "name": "brawlfish",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Transparent Brawl Stars Ranked draft analysis engine",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
