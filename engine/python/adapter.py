@@ -100,6 +100,7 @@ def load_project_context(data_dir: str | Path) -> dict[str, Any]:
     try:
         database = json.loads((root / "brawlfish.json").read_text(encoding="utf-8"))
         map_pool = json.loads((root / "ranked_map_pool_2026-12-20.json").read_text(encoding="utf-8"))
+        meta_snapshot = json.loads((root / "meta_snapshot_2026-12-20.json").read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ProjectDataError(f"Unable to load project data: {exc}") from exc
     player = build_player_context(database)
@@ -107,6 +108,7 @@ def load_project_context(data_dir: str | Path) -> dict[str, Any]:
     return {
         "player": player,
         "ranked_maps": maps,
+        "meta_snapshot": meta_snapshot,
         "model_data_status": "insufficient",
         "missing_model_data": [
             "brawler strength coefficients",
@@ -148,4 +150,41 @@ def apply_player_context_to_astra_database(
     adapted["player_pool"] = list(player.brawlers)
     adapted["region"] = player.region
     adapted["rank"] = player.rank
+    return adapted
+
+
+
+def apply_full_project_context_to_astra_database(
+    model_database: dict[str, Any],
+    context: dict[str, Any],
+) -> dict[str, Any]:
+    """Attach project-owned profile/map/meta context to an explicit Astra DB.
+
+    The numeric Astra model tables are preserved byte-for-byte at the JSON
+    value level. Meta statistics are attached as descriptive context only and
+    are never converted into strength, matchup, synergy, or policy weights.
+    """
+    if not isinstance(context, dict) or not isinstance(context.get("player"), PlayerContext):
+        raise ProjectDataError("A valid loaded project context is required.")
+    player = context["player"]
+    adapted = apply_player_context_to_astra_database(model_database, player)
+    maps = context.get("ranked_maps")
+    if not isinstance(maps, dict):
+        raise ProjectDataError("Project Ranked map context is missing.")
+    meta = context.get("meta_snapshot")
+    if not isinstance(meta, dict):
+        raise ProjectDataError("Project meta snapshot is missing.")
+    adapted["project_context"] = {
+        "rank": player.rank,
+        "region": player.region,
+        "power_level": player.power_level,
+        "player_pool": list(player.brawlers),
+        "ranked_maps": {mode: list(names) for mode, names in maps.items()},
+        "meta_snapshot_date": meta.get("snapshot_date"),
+        "meta_snapshot_source": meta.get("source"),
+        "meta_brawler_rows": meta.get("user_pool_ranked_results", []),
+        "meta_policy": meta.get("policy", {}),
+        "scoring_eligible": False,
+        "note": "Descriptive Ranked meta context only. Not converted to Astra coefficients.",
+    }
     return adapted
