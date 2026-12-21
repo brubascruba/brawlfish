@@ -28,6 +28,19 @@ class CliTests(unittest.TestCase):
             self.assertFalse(database.exists())
             self.assertIn("database_required", output.getvalue())
 
+    def test_calibrate_rejects_empty_dataset_without_model_database(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset = root / "calibration.json"
+            output = root / "model.json"
+            dataset.write_text(json.dumps({"examples": []}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                main([
+                    "calibrate", "--calibration-data", str(dataset),
+                    "--output", str(output), "--json"
+                ])
+            self.assertFalse(output.exists())
+
     def test_validate_accepts_explicit_model_database(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
