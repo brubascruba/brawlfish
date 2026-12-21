@@ -69,7 +69,9 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--save", action="store_true", help="Save analyze/ban output next to the position")
     root.add_argument("--calibration-data", type=Path, default=ROOT / "data" / "calibration_dataset.json")
     root.add_argument("--output", type=Path, default=ROOT / "calibration_model.json")
-    root.add_argument("--matchup-data", type=Path, default=ROOT / "data" / "matchup_evidence.json")\n    root.add_argument("--synergy-data", type=Path, default=ROOT / "data" / "synergy_evidence.json")\n    root.add_argument("--evidence-output", type=Path, default=ROOT / "data" / "evidence_import_manifest.json")
+    root.add_argument("--matchup-data", type=Path, default=ROOT / "data" / "matchup_evidence.json")
+    root.add_argument("--synergy-data", type=Path, default=ROOT / "data" / "synergy_evidence.json")
+    root.add_argument("--evidence-output", type=Path, default=ROOT / "data" / "evidence_import_manifest.json")
     return root
 
 
