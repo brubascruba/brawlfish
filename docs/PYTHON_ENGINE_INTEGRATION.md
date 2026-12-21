@@ -35,11 +35,11 @@ python -m engine.python.cli context --json
 # Create starter config and position files (does not create fake coefficients)
 python -m engine.python.cli init
 
-# Validate an explicitly supplied Astra-format model database
-python -m engine.python.cli validate --database database.json
+# Validate an Astra-format model database with the BrawlFish profile/map/meta context attached
+python -m engine.python.cli validate --database database.json --project-context
 
-# Run analysis using database.json, position.json, and config.json
-python -m engine.python.cli analyze --depth 4 --time 2500 --multipv 5 --json
+# Run analysis using the Astra coefficients plus the project-owned profile and Ranked map pool
+python -m engine.python.cli analyze --database database.json --position position.json --project-context --depth 4 --time 2500 --multipv 5 --json
 
 # Other commands: ban, eval, perft, policy
 python -m engine.python.cli ban --json
@@ -88,9 +88,32 @@ The search model still depends on the quality and calibration of coefficients
 provided in the Astra-format database. A syntactically valid coefficient is
 not automatically evidence-backed or suitable for Ranked play.
 
+## Astra database integration
+
+Use `--project-context` with `validate`, `analyze`, `ban`, `eval`,
+`perft`, or `policy` to attach the project-owned profile, Ranked map pool,
+and meta snapshot to an explicit Astra-format model database.
+
+- Copies the normalized 21-brawler player pool into Astra's `player_pool`.
+- Copies the project rank and normalized `EU` region.
+- Merges all 24 Ranked Season 52 maps and six modes into Astra's map/mode
+  catalogue without overwriting existing map modifiers.
+- Attaches dated meta statistics as descriptive `project_context` metadata.
+- Never converts win rate, pick rate, tier, or tournament results into model
+  coefficients. The attached meta context is explicitly marked
+  `scoring_eligible: false`.
+- Fails if the Astra model roster does not contain every player-pool brawler.
+
+The CLI still requires an explicit Astra coefficient database. The repository
+does not yet contain a production-ready one: the BrawlFish source registries
+do not provide complete, verified strength, matchup, synergy, mechanic, or
+policy coefficients. The end-to-end CLI test uses a clearly synthetic
+zero-coefficient database only to verify wiring and search execution; it is
+not a playable recommendation model.
+
 ## Project adapter
 
-- Reads `data/brawlfish.json` and the dated Ranked map-pool snapshot.
+- Reads `data/brawlfish.json`, the dated Ranked map-pool snapshot, and the dated meta snapshot.
 - Normalizes case and the confirmed aliases `tik -> Tick`, `bow -> Bo`,
   and `jene -> Gene`.
 - Maps project region `Europe` to Astra's `EU` label.
@@ -108,8 +131,10 @@ python -m unittest discover -s tests -v
 npm test
 ```
 
-The Python suite also smoke-tests CLI initialization and database validation.
-The CLI initialization test asserts that no database file is fabricated.
+The Python suite also smoke-tests CLI initialization, database validation,
+project-context import, and an end-to-end search with synthetic test
+coefficients. The CLI initialization test asserts that no production database
+file is fabricated.
 
 Python regression tests cover adapter normalization, duplicate handling,
 position validation, personal-pool filtering, policy normalization, perft,
@@ -119,9 +144,9 @@ not real Brawl Stars coefficients or recommendations.
 
 ## Remaining work
 
-1. Build an explicit, provenance-bearing converter from project registries to
-   Astra database format, once the coefficient schema and source evidence are
-   agreed.
+1. Populate the Astra coefficient database only from reviewed, provenance-
+   bearing model evidence; the context bridge and end-to-end test are now in
+   place, but production coefficients remain absent.
 2. Collect source-backed labelled Ranked match examples and validate the
    calibrator on an independent holdout set; the production dataset is empty.
 3. Add source-backed coefficients; until then the engine is a search framework,
