@@ -120,6 +120,10 @@ class Database:
                     raise MissingData(f"Unknown brawler in: {key}")
                 if table_name != "counters" and key != "|".join(sorted(names)):
                     raise EngineError(f"Key must be sorted: {key}")
+        for key in self.interactions:
+            mechanics = key.split("|")
+            if len(mechanics) != 2 or any(not item for item in mechanics):
+                raise EngineError(f"Invalid mechanic interaction key: {key}")
         if not isinstance(self.pool, frozenset) or any(not isinstance(x, str) for x in self.pool):
             raise EngineError("Invalid player pool")
         for section in ("positions", "maps", "modes", "global"):
@@ -189,6 +193,8 @@ class Position:
         unknown = used - set(self.db.roster)
         if unknown:
             raise MissingData(f"Unknown brawlers: {sorted(unknown)}")
+        if len(self.picks) >= self.slot and self.picks[self.slot - 1] not in self.db.pool:
+            raise EngineError("User pick outside personal pool")
         if len(self.db.roster) - len(self.bans) < 6:
             raise EngineError("Not enough available brawlers")
 
