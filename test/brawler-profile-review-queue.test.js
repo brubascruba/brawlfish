@@ -26,8 +26,8 @@ test("ambiguous and not-yet-reviewed pool names remain explicit", () => {
   const pending = new Set(queue.pending_identity_checks.map(item => item.player_pool_name.toLowerCase()));
   assert.ok(pending.has("thunderfrogs"));
   const thunderfrogs = queue.pending_identity_checks.find(item => item.player_pool_name.toLowerCase() === "thunderfrogs");
-  assert.equal(thunderfrogs.user_confirmed_localized_name, "громожабы");
-  assert.match(thunderfrogs.reason, /canonical English brawler identity.*unverified/i);
+  assert.match(thunderfrogs.reason, /User confirmed the English, non-localized name.*Thunderfrogs/i);
+  assert.match(thunderfrogs.reason, /Exact game-data identity and ID remain unverified/i);
   assert.ok(profile.player_profile.brawlers.some(name => name.toLowerCase() === "thunderfrogs"));
   assert.ok(pending.has("otis"));
   assert.ok(pending.has("janet"));

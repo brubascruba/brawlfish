@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Empty source-backed Ranked match dataset for probability calibration. No synthetic examples are included.",
+  "scope": "ranked",
+  "examples": []
+}
