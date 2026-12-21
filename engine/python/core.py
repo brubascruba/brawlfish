@@ -193,8 +193,6 @@ class Position:
         unknown = used - set(self.db.roster)
         if unknown:
             raise MissingData(f"Unknown brawlers: {sorted(unknown)}")
-        if len(self.picks) >= self.slot and self.picks[self.slot - 1] not in self.db.pool:
-            raise EngineError("User pick outside personal pool")
         if len(self.db.roster) - len(self.bans) < 6:
             raise EngineError("Not enough available brawlers")
 
@@ -217,6 +215,8 @@ class BrawlFish:
             unknown = db.pool - set(db.roster)
             if unknown:
                 raise MissingData(f"Unknown pool entries: {sorted(unknown)}")
+            if len(position.picks) >= position.slot and position.picks[position.slot - 1] not in db.pool:
+                raise EngineError("User pick outside personal pool")
         self.nodes = self.cutoffs = self.tt_hits = 0
         self.deadline = INF
         self.tt: dict[tuple, tuple[str, Result]] = {}
