@@ -44,6 +44,9 @@ python -m engine.python.cli analyze --depth 4 --time 2500 --multipv 5 --json
 # Other commands: ban, eval, perft, policy
 python -m engine.python.cli ban --json
 python -m engine.python.cli perft --depth 3
+
+# Fit a Platt calibration model from source-backed Ranked match examples
+python -m engine.python.cli calibrate --calibration-data data/calibration_dataset.json --output calibration_model.json --json
 ```
 
 The CLI never creates a placeholder database with invented strengths or
@@ -51,6 +54,22 @@ matchups. `init` creates only configuration and position templates. Search
 commands require a valid explicit model database. Add `--all` to disable
 personal-pool filtering for search; the default is to respect the configured
 player pool.
+
+## Probability calibration
+
+`engine/python/calibration.py` fits a two-parameter Platt-style logistic
+calibrator from explicitly labelled, source-backed Ranked matches. Each
+example must include a unique match ID, model score in [-10, 10], binary
+outcome, patch, region, rank, mode, map, active/verified evidence status,
+HTTPS source URL, and timezone-aware retrieval timestamp.
+
+The output includes in-sample Brier score and log loss, but is marked
+`production_eligible: false`. There are currently no source-backed labelled
+match examples in `data/calibration_dataset.json`, so the CLI correctly
+refuses to fit a production model. A future calibrator must be evaluated on
+an independent holdout set before any probability is exposed to users. The
+search core continues to return `model_probability: null`; calibration is
+not silently applied to draft scores.
 
 ## Safety and correctness hardening
 
@@ -94,16 +113,18 @@ The CLI initialization test asserts that no database file is fabricated.
 
 Python regression tests cover adapter normalization, duplicate handling,
 position validation, personal-pool filtering, policy normalization, perft,
-terminal output, and a bounded search smoke test. All fixtures are synthetic;
-they do not establish real Brawl Stars coefficients or recommendations.
+terminal output, bounded search, and calibration fitting/validation. All
+calibration fixtures are synthetic; they test the mathematics and safeguards,
+not real Brawl Stars coefficients or recommendations.
 
 ## Remaining work
 
-1. Port the standalone CLI and JSON file workflow.
-2. Build an explicit, provenance-bearing converter from project registries to
+1. Build an explicit, provenance-bearing converter from project registries to
    Astra database format, once the coefficient schema and source evidence are
    agreed.
-3. Add source-backed coefficients and calibration tests; until then the engine
-   is a search framework, not a validated Ranked win predictor.
-4. Add deeper differential tests for Alpha-Beta versus exhaustive minimax,
-   transposition-table bounds, timeout behavior, and ban-search seat symmetry.
+2. Collect source-backed labelled Ranked match examples and validate the
+   calibrator on an independent holdout set; the production dataset is empty.
+3. Add source-backed coefficients; until then the engine is a search framework,
+   not a validated Ranked win predictor.
+4. Add deeper differential tests for transposition-table bounds and ban-search
+   seat symmetry.
