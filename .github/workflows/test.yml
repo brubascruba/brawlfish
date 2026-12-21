@@ -2,7 +2,7 @@ name: BrawlFish tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, python-engine-integration]
   pull_request:
     branches: [main]
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    name: Node.js test suite
+    name: Node.js and Python test suites
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,5 +20,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run tests
+      - name: Run Node.js tests
         run: npm test
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run Python adapter tests
+        run: python -m unittest discover -s tests -v
