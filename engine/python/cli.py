@@ -137,6 +137,33 @@ def main(argv: list[str] | None = None) -> int:
         emit({"model": model, "saved_to": str(args.output)}, args.json)
         return 0
 
+    if args.command == "import-matches":
+        incoming_data = read_json(args.match_input)
+        if isinstance(incoming_data, dict):
+            incoming = incoming_data.get("matches")
+        else:
+            incoming = incoming_data
+        if not isinstance(incoming, list):
+            raise ProjectDataError("Match input must be an array or an object containing a matches array.")
+
+        existing = read_json(args.match_history) if args.match_history.exists() else {"matches": []}
+        project_context = load_project_context(args.data_dir)
+        merged = merge_match_history(
+            existing,
+            incoming,
+            {mode: list(names) for mode, names in project_context["ranked_maps"].items()},
+            list(project_context["player"].brawlers),
+        )
+        imported_count = len(merged["matches"]) - len(existing["matches"])
+        write_json(args.match_history, merged)
+        emit({
+            "status": "imported",
+            "imported_count": imported_count,
+            "total_count": len(merged["matches"]),
+            "history_file": str(args.match_history),
+        }, args.json)
+        return 0
+
     db_data = read_json(args.database)
     if args.command == "evidence-audit":
         matchup_data = read_json(args.matchup_data)
