@@ -136,13 +136,13 @@ class CliTests(unittest.TestCase):
             record = {
                 "match_id": "cli-match-1", "mode": "Gem Grab", "map": "Gem Fort",
                 "first_pick_team": "user", "user_team": "user", "user_slot": 1,
-                "bans": ["Colt"],
+                "bans": ["Mico"],
                 "pick_order": [
                     {"step": 1, "team": "user", "brawler": "Tick", "eval": 1, "tag": "!"},
-                    {"step": 2, "team": "opponent", "brawler": "Bo", "eval": 0, "tag": None},
-                    {"step": 3, "team": "opponent", "brawler": "Gene", "eval": 0, "tag": None},
-                    {"step": 4, "team": "user", "brawler": "Chester", "eval": 0, "tag": None},
-                    {"step": 5, "team": "user", "brawler": "Frank", "eval": 0, "tag": None},
+                    {"step": 2, "team": "opponent", "brawler": "Colt", "eval": 0, "tag": None},
+                    {"step": 3, "team": "opponent", "brawler": "Frank", "eval": 0, "tag": None},
+                    {"step": 4, "team": "user", "brawler": "Gus", "eval": 0, "tag": None},
+                    {"step": 5, "team": "user", "brawler": "Gene", "eval": 0, "tag": None},
                     {"step": 6, "team": "opponent", "brawler": "Stu", "eval": 0, "tag": None}
                 ],
                 "result": "win", "key_mistake": None
