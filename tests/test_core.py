@@ -63,6 +63,22 @@ class CoreTests(unittest.TestCase):
         with self.assertRaises(MissingData):
             position(self.db, picks=["NotInRoster"])
 
+    def test_historical_user_pick_outside_pool_requires_explicit_all_mode(self):
+        pos = position(self.db, picks=["B7"])
+        with self.assertRaises(EngineError):
+            BrawlFish(self.db, pos, self.cfg)
+        cfg = dict(self.cfg, use_personal_pool=False)
+        self.assertIsInstance(BrawlFish(self.db, pos, cfg), BrawlFish)
+
+    def test_malformed_mechanic_interaction_key_is_rejected(self):
+        data = {
+            "patch": "TEST", "brawlers": {x: {"strength": 0} for x in NAMES},
+            "maps": {"Map": {}}, "modes": {"Mode": {}},
+            "mechanic_interactions": {"dash": 0.4},
+        }
+        with self.assertRaises(EngineError):
+            Database(data)
+
     def test_duplicate_personal_pool_rejected(self):
         data = {
             "patch": "TEST", "brawlers": {x: {"strength": 0} for x in NAMES},
