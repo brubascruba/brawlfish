@@ -24,9 +24,33 @@ numeric database required by the search model.
 - `engine.population(picks, depth)`: policy-weighted opponent search.
 - `engine.perft(picks, depth)`: counts legal continuation nodes.
 
-This stage exposes the search API as a module; the original standalone CLI and
-terminal renderer have not yet been ported. Use Python 3.10+ and the standard
-library only.
+The command-line interface is available as `engine/python/cli.py` and uses
+Python's module runner from the repository root. Use Python 3.10+ and the
+standard library only.
+
+```bash
+# Show normalized project profile, Ranked map pool, and missing model inputs
+python -m engine.python.cli context --json
+
+# Create starter config and position files (does not create fake coefficients)
+python -m engine.python.cli init
+
+# Validate an explicitly supplied Astra-format model database
+python -m engine.python.cli validate --database database.json
+
+# Run analysis using database.json, position.json, and config.json
+python -m engine.python.cli analyze --depth 4 --time 2500 --multipv 5 --json
+
+# Other commands: ban, eval, perft, policy
+python -m engine.python.cli ban --json
+python -m engine.python.cli perft --depth 3
+```
+
+The CLI never creates a placeholder database with invented strengths or
+matchups. `init` creates only configuration and position templates. Search
+commands require a valid explicit model database. Add `--all` to disable
+personal-pool filtering for search; the default is to respect the configured
+player pool.
 
 ## Safety and correctness hardening
 
@@ -64,6 +88,9 @@ Run:
 python -m unittest discover -s tests -v
 npm test
 ```
+
+The Python suite also smoke-tests CLI initialization and database validation.
+The CLI initialization test asserts that no database file is fabricated.
 
 Python regression tests cover adapter normalization, duplicate handling,
 position validation, personal-pool filtering, policy normalization, perft,
