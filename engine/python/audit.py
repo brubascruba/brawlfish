@@ -102,10 +102,10 @@ def audit_database(data: dict[str, Any]) -> dict[str, Any]:
         "provenance_declared": provenance_declared,
         "model_eligible_declared": explicit_eligible,
         "structural_complete": structural_complete,
-        "production_ready": bool(structural_complete and provenance_declared and explicit_eligible),
+        "declared_ready": bool(structural_complete and provenance_declared and explicit_eligible),\n        "production_ready": False,
         "warnings": [
             "Coverage is descriptive; absent table entries may be interpreted as zero by the search core.",
             "A declared provenance object is not proof that every coefficient is independently verified.",
-            "Production readiness requires an explicit model_eligible=true declaration and source review.",
+            "declared_ready only reflects database flags; this audit cannot independently verify source evidence.",\n            "production_ready remains false until coefficient-level evidence has been independently reviewed.",
         ],
     }
