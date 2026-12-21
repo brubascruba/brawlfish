@@ -16,7 +16,8 @@ from typing import Any
 from .adapter import ProjectDataError, apply_full_project_context_to_astra_database, load_project_context
 from .audit import audit_database
 from .core import BrawlFish, Database, EngineError, Position, VERSION
-from .calibration import fit_platt\nfrom .evidence_import import build_evidence_manifest
+from .calibration import fit_platt
+from .evidence_import import build_evidence_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = {
@@ -67,7 +68,8 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--json", action="store_true")
     root.add_argument("--save", action="store_true", help="Save analyze/ban output next to the position")
     root.add_argument("--calibration-data", type=Path, default=ROOT / "data" / "calibration_dataset.json")
-    root.add_argument("--output", type=Path, default=ROOT / "calibration_model.json")\n    root.add_argument("--matchup-data", type=Path, default=ROOT / "data" / "matchup_evidence.json")\n    root.add_argument("--synergy-data", type=Path, default=ROOT / "data" / "synergy_evidence.json")\n    root.add_argument("--evidence-output", type=Path, default=ROOT / "data" / "evidence_import_manifest.json")
+    root.add_argument("--output", type=Path, default=ROOT / "calibration_model.json")
+    root.add_argument("--matchup-data", type=Path, default=ROOT / "data" / "matchup_evidence.json")\n    root.add_argument("--synergy-data", type=Path, default=ROOT / "data" / "synergy_evidence.json")\n    root.add_argument("--evidence-output", type=Path, default=ROOT / "data" / "evidence_import_manifest.json")
     return root
 
 
