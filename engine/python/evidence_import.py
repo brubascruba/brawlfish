@@ -131,6 +131,10 @@ def build_evidence_manifest(
                 "evidence_ids": sorted(record["evidence_id"] for record in records),
                 "advantages": values,
                 "source_count": len(records),
+                "sources": [
+                    {field: record[field] for field in ("evidence_id", "source_name", "source_url", "retrieved_at", "rationale", "scope", "confidence", "status")}
+                    for record in sorted(records, key=lambda item: item["evidence_id"])
+                ],
                 "status": "unambiguous" if len(values) == 1 else "conflict",
                 "scoring_eligible": False,
                 "scoring_blocker": "BrawlFish evidence labels are not calibrated to Astra coefficient units.",
