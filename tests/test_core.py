@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from engine.python.core import BrawlFish, Database, EngineError, MissingData, Position
+from engine.python.core import BrawlFish, Database, EngineError, MissingData, Position, SearchTimeout
 
 NAMES = [f"B{i}" for i in range(8)]
 
@@ -143,9 +143,7 @@ class CoreTests(unittest.TestCase):
 
     def test_iterative_deepening_returns_timeout_without_fake_completed_depth(self):
         engine = BrawlFish(self.db, self.pos, self.cfg)
-        with patch.object(engine, "root_search", side_effect=__import__(
-            "engine.python.core", fromlist=["SearchTimeout"]
-        ).SearchTimeout):
+        with patch.object(engine, "root_search", side_effect=SearchTimeout):
             result = engine.analyze()
         self.assertEqual(result["status"], "timeout")
         self.assertEqual(result["depth"], 0)
