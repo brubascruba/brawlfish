@@ -22,7 +22,7 @@ The project is intentionally being built in small, verifiable steps. No match ou
 
 ## Python engine integration
 
-The Astra 6.3 / BrawlFish 1.0.1 search core is ported as a reusable Python module in `engine/python/core.py`, retaining Alpha-Beta, policy-weighted population search, iterative deepening, MultiPV, single-ban analysis, and perft. The project adapter normalizes player/map context but does not invent the model coefficients required for real recommendations. The standalone CLI is not yet ported. See [docs/PYTHON_ENGINE_INTEGRATION.md](docs/PYTHON_ENGINE_INTEGRATION.md). Run Python tests with `python -m unittest discover -s tests -v` (Python 3.10+).
+The Astra 6.3 / BrawlFish 1.0.1 search core is ported as a reusable Python module in `engine/python/core.py`, retaining Alpha-Beta, policy-weighted population search, iterative deepening, MultiPV, single-ban analysis, and perft. The project adapter normalizes player/map context but does not invent the model coefficients required for real recommendations. A Python CLI is available via `python -m engine.python.cli` with `context`, `init`, `validate`, `analyze`, `ban`, `eval`, `perft`, and `policy` commands. It creates no synthetic model database. Run `python -m unittest discover -s tests -v` for Python tests. See [docs/PYTHON_ENGINE_INTEGRATION.md](docs/PYTHON_ENGINE_INTEGRATION.md). Run Python tests with `python -m unittest discover -s tests -v` (Python 3.10+).
 
 ## Draft engine
 
