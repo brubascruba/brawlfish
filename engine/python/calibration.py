@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 from datetime import datetime
 from typing import Any
+from urllib.parse import urlsplit
 
 
 class CalibrationError(ValueError):
@@ -46,15 +47,18 @@ def validate_examples(examples: Any) -> list[dict[str, Any]]:
         if row.get("confidence") != "verified" or row.get("status") != "active":
             raise CalibrationError(f"Example {match_id} is not active verified evidence")
         source_url = row.get("source_url")
-        if not isinstance(source_url, str) or not source_url.startswith("https://"):
-            raise CalibrationError(f"Example {match_id} requires an HTTPS source_url")
+        parsed_url = urlsplit(source_url) if isinstance(source_url, str) else None
+        if parsed_url is None or parsed_url.scheme != "https" or not parsed_url.netloc:
+            raise CalibrationError(f"Example {match_id} requires a valid HTTPS source_url")
         retrieved_at = row.get("retrieved_at")
         if not isinstance(retrieved_at, str):
             raise CalibrationError(f"Example {match_id} requires retrieved_at")
         try:
-            datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+            parsed_time = datetime.fromisoformat(retrieved_at.replace("Z", "+00:00"))
+            if parsed_time.tzinfo is None:
+                raise ValueError("timezone required")
         except ValueError as error:
-            raise CalibrationError(f"Example {match_id} has invalid retrieved_at") from error
+            raise CalibrationError(f"Example {match_id} has invalid timezone-aware retrieved_at") from error
         for field in ("patch", "region", "rank", "mode", "map"):
             if not isinstance(row.get(field), str) or not row[field].strip():
                 raise CalibrationError(f"Example {match_id} requires {field}")
