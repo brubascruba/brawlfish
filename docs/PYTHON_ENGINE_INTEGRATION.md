@@ -55,6 +55,28 @@ commands require a valid explicit model database. Add `--all` to disable
 personal-pool filtering for search; the default is to respect the configured
 player pool.
 
+## User-entered match history import
+
+The \`import-matches\` command validates and appends user-supplied Ranked match
+records to a separate JSON history file. It checks exact map/mode membership in
+the dated Ranked pool, the 1-2-2-1 pick sequence, unique picks and bans,
+banned/picked overlap, user-pool eligibility, evaluation bounds, result labels,
+and duplicate match IDs. A malformed batch is rejected as a whole; existing
+history is not partially changed.
+
+Prepare an input file as either a raw array or an object with a \`matches\`
+array, then run:
+
+\`\`\`bash
+python -m engine.python.cli import-matches --match-input data/incoming_matches.json --match-history data/match_history.json --json
+\`\`\`
+
+The default history path is \`data/match_history.json\`; this dataset is separate
+from the evidence registries and from global meta statistics. Importing records
+does not assign evaluation labels, infer missing bans/picks, or update win-rate
+aggregates. Opponent picks outside the player's personal pool are permitted;
+only the user's own picks are checked against that pool.
+
 ## Probability calibration
 
 `engine/python/calibration.py` fits a two-parameter Platt-style logistic
