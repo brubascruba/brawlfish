@@ -39,7 +39,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(report["invalid_keys"]["pair_synergies"], ["B|A"])
         self.assertEqual(report["coverage"]["policy_distributions"]["present"], 1)
 
-    def test_production_ready_requires_explicit_declarations(self):
+    def test_declared_ready_does_not_certify_production_readiness(self):
         names = ["A", "B", "C", "D", "E", "F"]
         data = {
             "patch": "TEST",
@@ -49,7 +49,8 @@ class AuditTests(unittest.TestCase):
             "model_eligible": True,
         }
         report = audit_database(data)
-        self.assertTrue(report["production_ready"])
+        self.assertFalse(report["production_ready"])
+        self.assertTrue(report["declared_ready"])
         self.assertTrue(report["provenance_declared"])
 
 
