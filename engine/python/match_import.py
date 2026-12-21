@@ -34,13 +34,13 @@ def validate_match_record(
         errors.append("match_id must be a non-empty string")
     if not _nonempty(record["mode"]) or record["mode"] not in ranked_maps:
         errors.append("mode must be a known Ranked mode")
-    if not _nonempty(record["map"]) or record["mode"] not in ranked_maps or record["map"] not in ranked_maps.get(record["mode"], []):
+    if not _nonempty(record["map"]) or not _nonempty(record["mode"]) or record["mode"] not in ranked_maps or record["map"] not in ranked_maps.get(record["mode"], []):
         errors.append("map must belong to the exact Ranked mode")
     if record["first_pick_team"] not in ("user", "opponent"):
         errors.append("first_pick_team must be user or opponent")
     if record["user_team"] not in ("user", "opponent"):
         errors.append("user_team must be user or opponent")
-    if record["user_slot"] not in (1, 2):
+    if isinstance(record["user_slot"], bool) or record["user_slot"] not in (1, 2):
         errors.append("user_slot must be 1 or 2")
 
     bans = record["bans"]
@@ -75,7 +75,7 @@ def validate_match_record(
             else:
                 names.append(pick["brawler"])
             value = pick.get("eval")
-            if isinstance(value, bool) or not isinstance(value, (int, float)) or not -10 <= value <= 10:
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not -10 <= value <= 10:
                 errors.append(f"pick {index} eval must be numeric in [-10, 10]")
             if pick.get("tag") not in ("!!", "!", "?!", "?", "??", None):
                 errors.append(f"pick {index} has an invalid tag")
