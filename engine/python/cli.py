@@ -2,7 +2,7 @@
 
 Run from the repository root:
   python -m engine.python.cli context
-  python -m engine.python.cli validate
+  python -m engine.python.cli audit --database database.json --json
   python -m engine.python.cli analyze --depth 4 --time 2500
 """
 from __future__ import annotations
@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from .adapter import ProjectDataError, apply_full_project_context_to_astra_database, load_project_context
+from .audit import audit_database
 from .core import BrawlFish, Database, EngineError, Position, VERSION
 from .calibration import fit_platt
 
@@ -49,7 +50,7 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=f"BrawlFish Python Engine {VERSION}")
     root.add_argument(
         "command",
-        choices=("context", "init", "validate", "analyze", "ban", "eval", "perft", "policy", "calibrate"),
+        choices=("context", "init", "audit", "validate", "analyze", "ban", "eval", "perft", "policy", "calibrate"),
         nargs="?",
         default="context",
     )
@@ -129,6 +130,17 @@ def main(argv: list[str] | None = None) -> int:
         emit({"model": model, "saved_to": str(args.output)}, args.json)
         return 0
 
+    db_data = read_json(args.database)
+    if args.project_context:
+        project_context = load_project_context(args.data_dir)
+        db_data = apply_full_project_context_to_astra_database(db_data, project_context)
+
+    # Audit is deliberately read-only and can inspect incomplete model tables
+    # without constructing Database, which correctly rejects missing strengths.
+    if args.command == "audit":
+        emit(audit_database(db_data), args.json)
+        return 0
+
     config = dict(DEFAULT_CONFIG)
     if args.config.exists():
         loaded_config = read_json(args.config)
@@ -146,10 +158,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.all:
         config["use_personal_pool"] = False
 
-    db_data = read_json(args.database)
-    if args.project_context:
-        project_context = load_project_context(args.data_dir)
-        db_data = apply_full_project_context_to_astra_database(db_data, project_context)
     db = Database(db_data)
     if args.command == "validate":
         result = {
