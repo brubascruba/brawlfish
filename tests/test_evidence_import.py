@@ -25,7 +25,7 @@ class EvidenceImportTests(unittest.TestCase):
             "brawler_a": "Tick", "brawler_b": "Gene", "advantage": 0.5,
             "status": "active", "scope": "ranked", "confidence": "verified",
             "source_name": "Reviewed source", "source_url": "https://example.org/evidence",
-            "retrieved_at": "2026-12-20", "rationale": "Synthetic test fixture",
+            "retrieved_at": "2026-12-20T12:00:00+00:00", "rationale": "Synthetic test fixture",
         }
         row.update(updates)
         return row
@@ -70,6 +70,23 @@ class EvidenceImportTests(unittest.TestCase):
             [self.matchup(source_url="http://example.org", retrieved_at="yesterday")],
             [], self.roster, self.maps)
         self.assertEqual(result["rejected_record_count"], 1)
+
+    def test_non_finite_advantages_are_rejected(self):
+        for value in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=value):
+                result = build_evidence_manifest(
+                    [self.matchup(advantage=value)], [], self.roster, self.maps)
+                self.assertEqual(result["rejected_record_count"], 1)
+
+    def test_naive_timestamp_is_rejected(self):
+        result = build_evidence_manifest(
+            [self.matchup(retrieved_at="2026-12-20T12:00:00")], [], self.roster, self.maps)
+        self.assertEqual(result["rejected_record_count"], 1)
+
+    def test_duplicate_map_names_inside_mode_are_rejected(self):
+        with self.assertRaises(ValueError):
+            build_evidence_manifest([], [], self.roster,
+                                    {"Gem Grab": ["Gem Fort", "Gem Fort"]})
 
     def test_non_numeric_boolean_advantage_is_rejected(self):
         result = build_evidence_manifest(
