@@ -174,6 +174,28 @@ def apply_full_project_context_to_astra_database(
     meta = context.get("meta_snapshot")
     if not isinstance(meta, dict):
         raise ProjectDataError("Project meta snapshot is missing.")
+    raw_maps = adapted.get("maps", {})
+    raw_modes = adapted.get("modes", {})
+    if not isinstance(raw_maps, dict) or not isinstance(raw_modes, dict):
+        raise ProjectDataError("Astra maps and modes tables must be objects.")
+    merged_maps = dict(raw_maps)
+    merged_modes = dict(raw_modes)
+    for mode, map_names in maps.items():
+        merged_modes.setdefault(mode, {})
+        if not isinstance(merged_modes[mode], dict):
+            raise ProjectDataError(f"Invalid Astra mode record: {mode}")
+        for map_name in map_names:
+            if map_name in merged_maps:
+                if not isinstance(merged_maps[map_name], dict):
+                    raise ProjectDataError(f"Invalid Astra map record: {map_name}")
+                existing_mode = merged_maps[map_name].get("mode")
+                if existing_mode is not None and existing_mode != mode:
+                    raise ProjectDataError(f"Map/mode conflict for {map_name}")
+                merged_maps[map_name] = {**merged_maps[map_name], "mode": mode}
+            else:
+                merged_maps[map_name] = {"mode": mode}
+    adapted["maps"] = merged_maps
+    adapted["modes"] = merged_modes
     adapted["project_context"] = {
         "rank": player.rank,
         "region": player.region,
