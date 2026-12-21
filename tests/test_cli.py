@@ -104,7 +104,7 @@ class CliTests(unittest.TestCase):
                 "user_brawler": "Tick", "opponent_brawler": "Bo", "advantage": 1,
                 "status": "active", "scope": "ranked", "confidence": "verified",
                 "source_name": "fixture", "source_url": "https://example.org/a",
-                "retrieved_at": "2026-12-20", "rationale": "fixture"
+                "retrieved_at": "2026-12-20T12:00:00Z", "rationale": "fixture"
             }]}), encoding="utf-8")
             synergy.write_text(json.dumps({"records": []}), encoding="utf-8")
             database.write_text(json.dumps({
