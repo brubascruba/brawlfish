@@ -6,6 +6,7 @@ from pathlib import Path
 from engine.python.adapter import (
     ProjectDataError, apply_player_context_to_astra_database, build_player_context,
     canonicalize_brawler, load_project_context, validate_ranked_map_pool,
+    apply_full_project_context_to_astra_database,
 )
 
 
@@ -66,6 +67,36 @@ class AdapterTests(unittest.TestCase):
                 {"mode": "Gem Grab", "maps": ["A", "A", "C", "D"]}
             ]})
 
+    def test_full_context_merges_ranked_maps_without_creating_coefficients(self):
+        player = build_player_context({"player_profile": {
+            "rank": "Legendary", "region": "Europe", "power_level": 11,
+            "brawlers": ["Tick"], "name_aliases": {}
+        }})
+        context = {
+            "player": player,
+            "ranked_maps": {"Gem Grab": ("Double Swoosh", "Gem Fort", "Hard Rock Mine", "Undermine")},
+            "meta_snapshot": {
+                "snapshot_date": "2026-12-20", "source": {"name": "fixture"},
+                "user_pool_ranked_results": [{"canonical_candidate": "Tick", "win_rate_percent": None}],
+                "policy": {"do_not_convert_to_coefficients": True}
+            }
+        }
+        model = {
+            "patch": "TEST",
+            "brawlers": {"Tick": {"strength": 0.75}},
+            "maps": {"Gem Fort": {"mode": "Gem Grab", "brawler_modifiers": {"Tick": 0.2}}},
+            "modes": {"Gem Grab": {}},
+            "counters": {"Tick|Other": 0.1}
+        }
+        adapted = apply_full_project_context_to_astra_database(model, context)
+        self.assertEqual(adapted["player_pool"], ["Tick"])
+        self.assertIn("Double Swoosh", adapted["maps"])
+        self.assertEqual(adapted["maps"]["Double Swoosh"], {"mode": "Gem Grab"})
+        self.assertEqual(adapted["maps"]["Gem Fort"]["brawler_modifiers"], {"Tick": 0.2})
+        self.assertEqual(adapted["brawlers"]["Tick"]["strength"], 0.75)
+        self.assertEqual(adapted["project_context"]["meta_brawler_rows"][0]["win_rate_percent"], None)
+        self.assertFalse(adapted["project_context"]["scoring_eligible"])
+
     def test_load_project_context_does_not_invent_coefficients(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -76,6 +107,10 @@ class AdapterTests(unittest.TestCase):
             (root / "ranked_map_pool_2026-12-20.json").write_text(json.dumps({"modes": [
                 {"mode": "Gem Grab", "maps": ["A", "B", "C", "D"]}
             ]}), encoding="utf-8")
+            (root / "meta_snapshot_2026-12-20.json").write_text(json.dumps({
+                "snapshot_date": "2026-12-20", "source": {"name": "synthetic"},
+                "user_pool_ranked_results": [], "policy": {"no_scoring": True}
+            }), encoding="utf-8")
             context = load_project_context(root)
             self.assertEqual(context["model_data_status"], "insufficient")
             self.assertIsNone(context.get("score"))
