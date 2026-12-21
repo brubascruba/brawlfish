@@ -32,9 +32,9 @@ def validate_match_record(
 
     if not _nonempty(record["match_id"]):
         errors.append("match_id must be a non-empty string")
-    if not _nonempty(record["mode"]) or record["mode"] not in ranked_maps:
+    if not _nonempty(record["mode"]) or not isinstance(record["mode"], str) or record["mode"] not in ranked_maps:
         errors.append("mode must be a known Ranked mode")
-    if not _nonempty(record["map"]) or not _nonempty(record["mode"]) or record["mode"] not in ranked_maps or record["map"] not in ranked_maps.get(record["mode"], []):
+    if not _nonempty(record["map"]) or not isinstance(record["map"], str) or not _nonempty(record["mode"]) or not isinstance(record["mode"], str) or record["mode"] not in ranked_maps or record["map"] not in ranked_maps.get(record["mode"], []):
         errors.append("map must belong to the exact Ranked mode")
     if record["first_pick_team"] not in ("user", "opponent"):
         errors.append("first_pick_team must be user or opponent")
