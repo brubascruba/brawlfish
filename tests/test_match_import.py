@@ -59,6 +59,15 @@ class MatchImportTests(unittest.TestCase):
             merge_match_history(merged, [self.record], self.maps)
         self.assertEqual(base["matches"], [])
 
+
+    def test_malformed_context_and_existing_history_are_rejected(self):
+        self.assertTrue(validate_match_record(
+            {**self.record, "mode": ["Gem Grab"]}, self.maps))
+        with self.assertRaises(ValueError):
+            merge_match_history({"matches": [{"mode": "Gem Grab"}]}, [], self.maps)
+        with self.assertRaises(ValueError):
+            merge_match_history({"matches": [{**self.record, "match_id": ""}]}, [], self.maps)
+
     def test_invalid_batch_is_rejected_atomically(self):
         with self.assertRaises(ValueError):
             merge_match_history({"matches": []}, [self.record, {**self.record, "match_id": "bad", "result": "maybe"}], self.maps)
