@@ -55,6 +55,8 @@ class Result:
 
 class Database:
     def __init__(self, data: dict[str, Any]):
+        if not isinstance(data, dict):
+            raise EngineError("Database must be an object")
         self.data = data
         self.patch = data.get("patch")
         self.region = data.get("region", "EU")
@@ -68,11 +70,13 @@ class Database:
         self.interactions = data.get("mechanic_interactions", {})
         self.policy = data.get("policy", {})
         raw_pool = data.get("player_pool", [])
-        if not isinstance(raw_pool, list):
-            raise EngineError("player_pool must be a list")
+        if not isinstance(raw_pool, list) or any(not isinstance(x, str) or not x for x in raw_pool):
+            raise EngineError("player_pool must be a list of non-empty brawler names")
         if len(raw_pool) != len(set(raw_pool)):
             raise EngineError("Duplicate player_pool entries")
         self.pool = frozenset(raw_pool)
+        if not isinstance(self.brawlers, dict):
+            raise EngineError("brawlers must be an object")
         self.roster = tuple(sorted(self.brawlers))
         self.validate()
 
@@ -118,14 +122,17 @@ class Database:
                     raise EngineError(f"Key must be sorted: {key}")
         if not isinstance(self.pool, frozenset) or any(not isinstance(x, str) for x in self.pool):
             raise EngineError("Invalid player pool")
-        if not isinstance(self.policy.get("positions", {}), dict):
-            raise EngineError("policy.positions must be an object")
+        for section in ("positions", "maps", "modes", "global"):
+            if not isinstance(self.policy.get(section, {}), dict):
+                raise EngineError(f"policy.{section} must be an object")
 
 
 class Position:
     ORDER = ("Blue", "Red", "Red", "Blue", "Blue", "Red")
 
     def __init__(self, db: Database, data: dict[str, Any]):
+        if not isinstance(data, dict):
+            raise EngineError("Position must be an object")
         self.db = db
         self.data = data
         self.map = data.get("map")
@@ -135,12 +142,18 @@ class Position:
         slot = data.get("user_slot", 1)
         if isinstance(slot, bool):
             raise EngineError("Invalid user slot")
-        self.slot = int(slot)
+        try:
+            self.slot = int(slot)
+        except (TypeError, ValueError) as error:
+            raise EngineError("Invalid user slot") from error
         self.order = self.ORDER if self.first == "Blue" else ("Red", "Blue", "Blue", "Red", "Red", "Blue")
-        self.picks = tuple(data.get("picks", []))
+        raw_picks = data.get("picks", [])
         raw_bans = data.get("bans", [])
-        if not isinstance(raw_bans, list):
-            raise EngineError("bans must be a list")
+        if not isinstance(raw_picks, list) or any(not isinstance(x, str) or not x for x in raw_picks):
+            raise EngineError("picks must be a list of non-empty brawler names")
+        if not isinstance(raw_bans, list) or any(not isinstance(x, str) or not x for x in raw_bans):
+            raise EngineError("bans must be a list of non-empty brawler names")
+        self.picks = tuple(raw_picks)
         if len(raw_bans) != len(set(raw_bans)):
             raise EngineError("Duplicate ban")
         self.bans = frozenset(raw_bans)
@@ -164,7 +177,7 @@ class Position:
             raise EngineError("Patch mismatch")
         if not 1 <= self.slot <= 6 or self.order[self.slot - 1] != self.user:
             raise EngineError("User slot/team mismatch")
-        if not isinstance(self.data.get("picks", []), list) or len(self.picks) > 6:
+        if len(self.picks) > 6:
             raise EngineError("Invalid picks")
         if any(not isinstance(x, str) for x in (*self.picks, *self.bans)):
             raise EngineError("Bans and picks must be brawler names")
@@ -176,9 +189,6 @@ class Position:
         unknown = used - set(self.db.roster)
         if unknown:
             raise MissingData(f"Unknown brawlers: {sorted(unknown)}")
-        expected_prefix = self.order[:len(self.picks)]
-        if len(expected_prefix) != len(self.picks):
-            raise EngineError("Invalid pick sequence")
         if len(self.db.roster) - len(self.bans) < 6:
             raise EngineError("Not enough available brawlers")
 
