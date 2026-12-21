@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime
+import math
 from typing import Any
 from urllib.parse import urlparse
 
@@ -16,15 +17,15 @@ def _valid_https(value: Any) -> bool:
     if not isinstance(value, str):
         return False
     parsed = urlparse(value)
-    return parsed.scheme == "https" and bool(parsed.netloc)
+    return parsed.scheme == "https" and bool(parsed.hostname)
 
 
 def _valid_time(value: Any) -> bool:
     if not isinstance(value, str) or not value.strip():
         return False
     try:
-        datetime.fromisoformat(value.replace("Z", "+00:00"))
-        return True
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        return parsed.tzinfo is not None and parsed.utcoffset() is not None
     except ValueError:
         return False
 
@@ -39,7 +40,7 @@ def _base_errors(record: Any, required: tuple[str, ...]) -> list[str]:
     if not _valid_time(record.get("retrieved_at")):
         errors.append("retrieved_at must be a parseable date/time")
     value = record.get("advantage")
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not -2 <= value <= 2:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not -2 <= value <= 2:
         errors.append("advantage must be numeric in [-2, 2]")
     if record.get("scope") != "ranked":
         errors.append("only Ranked-scope evidence is eligible")
@@ -59,17 +60,22 @@ def build_evidence_manifest(
     """Build a provenance-preserving import manifest; never emit Astra weights."""
     if not isinstance(matchup_records, list) or not isinstance(synergy_records, list):
         raise ValueError("Evidence registries must contain records arrays")
-    if not isinstance(roster, list) or len(roster) != len(set(roster)):
-        raise ValueError("Roster must be a unique list")
+    if (not isinstance(roster, list) or any(not isinstance(name, str) or not name.strip() for name in roster)
+            or len(roster) != len(set(roster))):
+        raise ValueError("Roster must be a unique list of non-empty brawler names")
     if not isinstance(ranked_maps, dict):
         raise ValueError("ranked_maps must be an object")
 
     map_modes: dict[str, str] = {}
     for mode, maps in ranked_maps.items():
-        if not isinstance(mode, str) or not isinstance(maps, list):
+        if not isinstance(mode, str) or not mode.strip() or not isinstance(maps, list):
             raise ValueError("Invalid Ranked map-pool entry")
+        if any(not isinstance(name, str) or not name.strip() for name in maps):
+            raise ValueError("Ranked map names must be non-empty strings")
+        if len(maps) != len(set(maps)):
+            raise ValueError(f"Duplicate map inside Ranked mode: {mode}")
         for map_name in maps:
-            if map_name in map_modes and map_modes[map_name] != mode:
+            if map_name in map_modes:
                 raise ValueError(f"Map appears in multiple modes: {map_name}")
             map_modes[map_name] = mode
 
