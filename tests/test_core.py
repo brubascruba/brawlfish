@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from engine.python.core import BrawlFish, Database, EngineError, MissingData, Position
 
@@ -139,6 +140,27 @@ class CoreTests(unittest.TestCase):
         result = BrawlFish(self.db, pos, cfg).analyze()
         self.assertEqual(result["status"], "terminal")
         self.assertIsNone(result["model_probability"])
+
+    def test_iterative_deepening_returns_timeout_without_fake_completed_depth(self):
+        engine = BrawlFish(self.db, self.pos, self.cfg)
+        with patch.object(engine, "root_search", side_effect=__import__(
+            "engine.python.core", fromlist=["SearchTimeout"]
+        ).SearchTimeout):
+            result = engine.analyze()
+        self.assertEqual(result["status"], "timeout")
+        self.assertEqual(result["depth"], 0)
+        self.assertFalse(result["full_depth"])
+        self.assertEqual(result["lines"], [])
+
+    def test_single_ban_search_returns_ranked_candidates(self):
+        cfg = dict(self.cfg, max_depth=1, movetime_ms=5000)
+        engine = BrawlFish(self.db, self.pos, cfg)
+        result = engine.analyze_bans()
+        self.assertEqual(result["analysis"], "single_ban")
+        self.assertEqual(result["status"], "complete")
+        self.assertEqual(result["depth"], 1)
+        self.assertEqual(len(result["lines"]), 3)
+        self.assertIsNotNone(result["bestban"])
 
     def test_ban_analysis_rejects_nonempty_pick_list(self):
         pos = position(self.db, picks=["B0"])
