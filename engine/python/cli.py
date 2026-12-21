@@ -135,6 +135,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     db_data = read_json(args.database)
+    if args.command == "evidence-audit":
+        matchup_data = read_json(args.matchup_data)
+        synergy_data = read_json(args.synergy_data)
+        if not isinstance(matchup_data, dict) or not isinstance(matchup_data.get("records"), list):
+            raise ProjectDataError("Matchup evidence file must contain a records array.")
+        if not isinstance(synergy_data, dict) or not isinstance(synergy_data.get("records"), list):
+            raise ProjectDataError("Synergy evidence file must contain a records array.")
+        project_context = load_project_context(args.data_dir)
+        roster = list(db_data.get("brawlers", {})) if isinstance(db_data, dict) and isinstance(db_data.get("brawlers"), dict) else []
+        manifest = build_evidence_manifest(
+            matchup_data["records"], synergy_data["records"], roster,
+            {mode: list(names) for mode, names in project_context["ranked_maps"].items()},
+        )
+        write_json(args.evidence_output, manifest)
+        emit({**manifest, "saved_to": str(args.evidence_output)}, args.json)
+        return 0
     if args.project_context:
         project_context = load_project_context(args.data_dir)
         db_data = apply_full_project_context_to_astra_database(db_data, project_context)
