@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .adapter import ProjectDataError, load_project_context
+from .adapter import ProjectDataError, apply_full_project_context_to_astra_database, load_project_context
 from .core import BrawlFish, Database, EngineError, Position, VERSION
 from .calibration import fit_platt
 
@@ -62,6 +62,7 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--multipv", type=int)
     root.add_argument("--mode", choices=("hybrid", "optimal", "population"))
     root.add_argument("--all", action="store_true", help="Do not restrict user picks to personal pool")
+    root.add_argument("--project-context", action="store_true", help="Merge the BrawlFish profile, Ranked map pool, and meta snapshot into the Astra database")
     root.add_argument("--json", action="store_true")
     root.add_argument("--save", action="store_true", help="Save analyze/ban output next to the position")
     root.add_argument("--calibration-data", type=Path, default=ROOT / "data" / "calibration_dataset.json")
@@ -146,6 +147,9 @@ def main(argv: list[str] | None = None) -> int:
         config["use_personal_pool"] = False
 
     db_data = read_json(args.database)
+    if args.project_context:
+        project_context = load_project_context(args.data_dir)
+        db_data = apply_full_project_context_to_astra_database(db_data, project_context)
     db = Database(db_data)
     if args.command == "validate":
         result = {
@@ -160,6 +164,8 @@ def main(argv: list[str] | None = None) -> int:
             "counters": len(db.counters),
             "synergies": len(db.synergies),
             "triples": len(db.triples),
+            "project_context_attached": bool(db.data.get("project_context")),
+            "ranked_map_count": len(db.data.get("project_context", {}).get("ranked_maps", {})),
         }
         emit(result, args.json)
         return 0
