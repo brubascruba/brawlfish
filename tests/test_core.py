@@ -76,6 +76,25 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(set(engine.legal(())), set(NAMES[:4]))
         self.assertEqual(set(engine.legal(("B0",))), set(NAMES[1:]))
 
+    def test_non_user_first_pick_does_not_apply_personal_pool_filter(self):
+        red_pos = position(self.db, user_team="Red", user_slot=2)
+        engine = BrawlFish(self.db, red_pos, self.cfg)
+        self.assertEqual(set(engine.legal(())), set(NAMES))
+        self.assertEqual(set(engine.legal(("B0",))), set(NAMES[:4]) - {"B0"})
+        with self.assertRaises(EngineError):
+            engine.analyze()
+
+    def test_alpha_beta_matches_exhaustive_minimax_at_depth_two(self):
+        engine = BrawlFish(self.db, self.pos, self.cfg)
+
+        def brute(picks, depth):
+            if depth == 0 or len(picks) == 6:
+                return engine.static(picks)
+            scores = [brute(picks + (move,), depth - 1) for move in engine.legal(picks)]
+            return max(scores) if engine.actor(picks) == self.pos.user else min(scores)
+
+        self.assertAlmostEqual(engine.optimal((), 2).score, brute((), 2))
+
     def test_policy_is_normalized_and_uses_available_moves(self):
         engine = BrawlFish(self.db, self.pos, self.cfg)
         source, distribution = engine.policy(("B0",))
