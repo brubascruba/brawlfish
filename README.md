@@ -20,6 +20,10 @@ BrawlFish is a draft-analysis project for Brawl Stars Ranked. Its goal is to eva
 
 The project is intentionally being built in small, verifiable steps. No match outcomes, pick statistics, or meta claims are fabricated.
 
+## Python engine integration
+
+A separate Python integration branch is being prepared for the Astra 6.3 search engine. The current adapter normalizes the project player pool and Ranked map pool but intentionally withholds scoring because verified engine coefficients are not yet available. See [docs/PYTHON_ENGINE_INTEGRATION.md](docs/PYTHON_ENGINE_INTEGRATION.md). Run adapter tests with `python -m unittest discover -s tests -v` (Python 3.10+).
+
 ## Draft engine
 
 The engine validates the six-pick 1-2-2-1 sequence, bans, duplicate brawlers, and player-pool eligibility. Matchup scoring is gated on complete, unambiguous, verified Ranked evidence. Next-pick recommendations use the same conservative evidence policy. See [docs/DRAFT_ENGINE.md](docs/DRAFT_ENGINE.md) and [docs/RECOMMENDATIONS.md](docs/RECOMMENDATIONS.md). Run tests with `npm test` (Node.js 20+).
