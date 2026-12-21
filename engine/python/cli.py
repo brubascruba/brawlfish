@@ -15,6 +15,7 @@ from typing import Any
 
 from .adapter import ProjectDataError, load_project_context
 from .core import BrawlFish, Database, EngineError, Position, VERSION
+from .calibration import fit_platt
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = {
@@ -48,7 +49,7 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=f"BrawlFish Python Engine {VERSION}")
     root.add_argument(
         "command",
-        choices=("context", "init", "validate", "analyze", "ban", "eval", "perft", "policy"),
+        choices=("context", "init", "validate", "analyze", "ban", "eval", "perft", "policy", "calibrate"),
         nargs="?",
         default="context",
     )
@@ -63,6 +64,8 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--all", action="store_true", help="Do not restrict user picks to personal pool")
     root.add_argument("--json", action="store_true")
     root.add_argument("--save", action="store_true", help="Save analyze/ban output next to the position")
+    root.add_argument("--calibration-data", type=Path, default=ROOT / "data" / "calibration_dataset.json")
+    root.add_argument("--output", type=Path, default=ROOT / "calibration_model.json")
     return root
 
 
@@ -114,6 +117,15 @@ def main(argv: list[str] | None = None) -> int:
             created.append(str(args.position))
         emit({"created": created, "database_required": str(args.database),
               "note": "No model database is generated; add reviewed coefficients explicitly."}, args.json)
+        return 0
+
+    if args.command == "calibrate":
+        dataset = read_json(args.calibration_data)
+        if not isinstance(dataset, dict) or not isinstance(dataset.get("examples"), list):
+            raise ProjectDataError("Calibration dataset must contain an examples list.")
+        model = fit_platt(dataset["examples"])
+        write_json(args.output, model)
+        emit({"model": model, "saved_to": str(args.output)}, args.json)
         return 0
 
     config = dict(DEFAULT_CONFIG)
