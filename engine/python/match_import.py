@@ -110,9 +110,14 @@ def merge_match_history(
     if not isinstance(incoming, list):
         raise ValueError("Incoming match data must be an array")
     current = deepcopy(existing["matches"])
-    ids = {row.get("match_id") for row in current if isinstance(row, dict)}
-    if len(ids) != len(current):
-        raise ValueError("Existing history has missing or duplicate match IDs")
+    ids: set[str] = set()
+    for index, row in enumerate(current):
+        if not isinstance(row, dict) or not _nonempty(row.get("match_id")):
+            raise ValueError(f"Existing history record {index} has a missing or invalid match_id")
+        match_id = row["match_id"]
+        if match_id in ids:
+            raise ValueError("Existing history has duplicate match IDs")
+        ids.add(match_id)
     accepted = []
     errors = []
     for index, record in enumerate(incoming):
