@@ -41,6 +41,42 @@ class CliTests(unittest.TestCase):
                 ])
             self.assertFalse(output.exists())
 
+    def test_project_context_loads_into_astra_and_runs_search(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            database = root / "database.json"
+            position = root / "position.json"
+            names = [
+                "Chester", "Thunderfrogs", "Colt", "Najia", "Meeple", "Frank",
+                "Stu", "Bull", "Gus", "Gene", "Lumi", "Tick", "Dynamike",
+                "Mico", "Bo", "Pierce", "Leon", "Otis", "Janet", "Edgar", "Draco"
+            ]
+            roster = {name: {"strength": 0.0, "mechanics": []} for name in names}
+            database.write_text(json.dumps({
+                "patch": "TEST", "brawlers": roster, "maps": {}, "modes": {},
+                "counters": {}, "synergies": {}, "triples": {},
+                "mechanic_interactions": {}, "policy": {},
+            }), encoding="utf-8")
+            position.write_text(json.dumps({
+                "map": "Gem Fort", "mode": "Gem Grab", "first_pick": "Blue",
+                "user_team": "Blue", "user_slot": 1, "bans": [], "picks": []
+            }), encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([
+                    "analyze", "--database", str(database), "--position", str(position),
+                    "--project-context", "--mode", "optimal", "--depth", "1",
+                    "--time", "2000", "--json"
+                ])
+            self.assertEqual(code, 0)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["status"], "complete")
+            self.assertEqual(result["region"], "EU")
+            self.assertEqual(result["rank"], "Legendary")
+            self.assertEqual(result["map"], "Gem Fort")
+            self.assertEqual(result["mode"], "Gem Grab")
+            self.assertIsNone(result["model_probability"])
+
     def test_validate_accepts_explicit_model_database(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
