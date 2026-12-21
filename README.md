@@ -22,7 +22,7 @@ The project is intentionally being built in small, verifiable steps. No match ou
 
 ## Python engine integration
 
-A separate Python integration branch is being prepared for the Astra 6.3 search engine. The current adapter normalizes the project player pool and Ranked map pool but intentionally withholds scoring because verified engine coefficients are not yet available. See [docs/PYTHON_ENGINE_INTEGRATION.md](docs/PYTHON_ENGINE_INTEGRATION.md). Run adapter tests with `python -m unittest discover -s tests -v` (Python 3.10+).
+The Astra 6.3 / BrawlFish 1.0.1 search core is ported as a reusable Python module in `engine/python/core.py`, retaining Alpha-Beta, policy-weighted population search, iterative deepening, MultiPV, single-ban analysis, and perft. The project adapter normalizes player/map context but does not invent the model coefficients required for real recommendations. The standalone CLI is not yet ported. See [docs/PYTHON_ENGINE_INTEGRATION.md](docs/PYTHON_ENGINE_INTEGRATION.md). Run Python tests with `python -m unittest discover -s tests -v` (Python 3.10+).
 
 ## Draft engine
 
