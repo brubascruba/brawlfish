@@ -6,6 +6,7 @@ It does not infer missing draft events, outcomes, or evaluations.
 from __future__ import annotations
 
 from copy import deepcopy
+import math
 from typing import Any
 
 
