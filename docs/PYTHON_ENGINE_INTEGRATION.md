@@ -173,3 +173,31 @@ necessarily a defensible model. The report only marks production readiness
 when the database explicitly declares `model_eligible: true`, has a
 non-empty provenance object, and passes structural checks. Those declarations
 still require human source review; they are not automatically verified.
+
+
+## Evidence bridge (no coefficient conversion)
+
+The evidence bridge validates the project matchup and synergy registries and
+groups eligible records by exact Ranked map, mode, and brawler pair:
+
+```bash
+python -m engine.python.cli evidence-audit \
+  --database database.json --json
+```
+
+It reads `data/matchup_evidence.json` and
+`data/synergy_evidence.json`, checks active/verified/Ranked scope,
+HTTPS provenance, timestamps, roster membership, and exact current Ranked
+map/mode membership. It writes `data/evidence_import_manifest.json` by
+default (override with `--evidence-output`). Contradictory values are flagged
+rather than averaged. The manifest preserves evidence IDs and coverage, but
+writes **zero Astra coefficients** and always reports
+`scoring_eligible: false`.
+
+This is deliberate: BrawlFish evidence labels (-2..+2) are expert-coded
+ordinal observations, while Astra consumes raw numeric coefficients inside
+a separate nonlinear evaluator. No validated transformation currently links
+those scales. A future scoring importer requires a defined transformation,
+source review, and independent validation. The synergy registry currently
+starts empty. Provisional brawler-profile and map-geometry review queues are
+not promoted into numeric mechanics or map weights.
