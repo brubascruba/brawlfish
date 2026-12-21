@@ -18,6 +18,7 @@ from .audit import audit_database
 from .core import BrawlFish, Database, EngineError, Position, VERSION
 from .calibration import fit_platt
 from .evidence_import import build_evidence_manifest
+from .match_import import merge_match_history
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = {
@@ -51,7 +52,7 @@ def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=f"BrawlFish Python Engine {VERSION}")
     root.add_argument(
         "command",
-        choices=("context", "init", "audit", "evidence-audit", "validate", "analyze", "ban", "eval", "perft", "policy", "calibrate"),
+        choices=("context", "init", "audit", "evidence-audit", "import-matches", "validate", "analyze", "ban", "eval", "perft", "policy", "calibrate"),
         nargs="?",
         default="context",
     )
@@ -72,6 +73,8 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--matchup-data", type=Path, default=ROOT / "data" / "matchup_evidence.json")
     root.add_argument("--synergy-data", type=Path, default=ROOT / "data" / "synergy_evidence.json")
     root.add_argument("--evidence-output", type=Path, default=ROOT / "data" / "evidence_import_manifest.json")
+    root.add_argument("--match-input", type=Path, default=ROOT / "data" / "incoming_matches.json")
+    root.add_argument("--match-history", type=Path, default=ROOT / "data" / "match_history.json")
     return root
 
 
