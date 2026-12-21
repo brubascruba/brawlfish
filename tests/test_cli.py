@@ -77,6 +77,56 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result["mode"], "Gem Grab")
             self.assertIsNone(result["model_probability"])
 
+    def test_evidence_audit_writes_non_scoring_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data_dir = root / "data"
+            data_dir.mkdir()
+            (data_dir / "brawlfish.json").write_text(json.dumps({
+                "player_profile": {
+                    "rank": "Legendary", "region": "Europe", "power_level": 11,
+                    "brawlers": ["Tick"], "name_aliases": {}
+                }
+            }), encoding="utf-8")
+            (data_dir / "ranked_map_pool_2026-12-20.json").write_text(json.dumps({
+                "modes": [{"mode": "Gem Grab", "maps": ["Gem Fort", "A", "B", "C"]}]
+            }), encoding="utf-8")
+            (data_dir / "meta_snapshot_2026-12-20.json").write_text(json.dumps({
+                "snapshot_date": "2026-12-20", "source": {"name": "fixture"},
+                "user_pool_ranked_results": [], "policy": {}
+            }), encoding="utf-8")
+            matchup = root / "matchups.json"
+            synergy = root / "synergies.json"
+            database = root / "database.json"
+            output_path = root / "manifest.json"
+            matchup.write_text(json.dumps({"records": [{
+                "evidence_id": "m1", "map": "Gem Fort", "mode": "Gem Grab",
+                "user_brawler": "Tick", "opponent_brawler": "Bo", "advantage": 1,
+                "status": "active", "scope": "ranked", "confidence": "verified",
+                "source_name": "fixture", "source_url": "https://example.org/a",
+                "retrieved_at": "2026-12-20", "rationale": "fixture"
+            }]}), encoding="utf-8")
+            synergy.write_text(json.dumps({"records": []}), encoding="utf-8")
+            database.write_text(json.dumps({
+                "brawlers": {"Tick": {"strength": 0}, "Bo": {"strength": 0},
+                             "Gene": {"strength": 0}, "Colt": {"strength": 0},
+                             "Gus": {"strength": 0}, "Frank": {"strength": 0}}
+            }), encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main([
+                    "evidence-audit", "--database", str(database),
+                    "--data-dir", str(data_dir), "--matchup-data", str(matchup),
+                    "--synergy-data", str(synergy), "--evidence-output", str(output_path),
+                    "--json"
+                ])
+            self.assertEqual(code, 0)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["eligible_record_counts"]["matchup"], 1)
+            self.assertEqual(result["astra_coefficients_written"], 0)
+            self.assertFalse(result["scoring_eligible"])
+            self.assertTrue(output_path.exists())
+
     def test_validate_accepts_explicit_model_database(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
