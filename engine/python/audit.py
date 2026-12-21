@@ -35,9 +35,7 @@ def audit_database(data: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(value, dict):
             raise ValueError(f"{name} must be an object")
 
-    valid_directed = {
-        f"{a}|{b}" for a in roster for b in roster if a != b
-    }
+    valid_directed = {f"{a}|{b}" for a in roster for b in roster if a != b}
     valid_pairs = {"|".join(pair) for pair in combinations(roster, 2)}
     valid_triples = {"|".join(triple) for triple in combinations(roster, 3)}
 
@@ -49,9 +47,9 @@ def audit_database(data: dict[str, Any]) -> dict[str, Any]:
         isinstance(record, dict) and isinstance(record.get("mechanics", []), list)
         for record in brawlers.values()
     )
-    counter_keys = set(counters)
-    synergy_keys = set(synergies)
-    triple_keys = set(triples)
+    counter_keys = {key for key in counters if isinstance(key, str)}
+    synergy_keys = {key for key in synergies if isinstance(key, str)}
+    triple_keys = {key for key in triples if isinstance(key, str)}
 
     def modifier_count(records: dict[str, Any], field: str) -> int:
         return sum(
@@ -71,9 +69,12 @@ def audit_database(data: dict[str, Any]) -> dict[str, Any]:
     explicit_eligible = data.get("model_eligible") is True
     structural_complete = (
         n >= 6 and strength_count == n and mechanics_count == n
-        and len(counter_keys - valid_directed) == 0
-        and len(synergy_keys - valid_pairs) == 0
-        and len(triple_keys - valid_triples) == 0
+        and not (counter_keys - valid_directed)
+        and not (synergy_keys - valid_pairs)
+        and not (triple_keys - valid_triples)
+        and all(isinstance(key, str) for key in counters)
+        and all(isinstance(key, str) for key in synergies)
+        and all(isinstance(key, str) for key in triples)
     )
     return {
         "status": "audit_complete",
@@ -89,23 +90,25 @@ def audit_database(data: dict[str, Any]) -> dict[str, Any]:
                 modifier_count(maps, "brawler_modifiers"), len(maps)),
             "modes_with_brawler_modifiers": _coverage(
                 modifier_count(modes, "brawler_modifiers"), len(modes)),
-            "policy_distributions": {
-                "present": policy_present,
-                "by_section": policy_counts,
-            },
+            "policy_distributions": {"present": policy_present, "by_section": policy_counts},
         },
         "invalid_keys": {
-            "directed_matchups": sorted(counter_keys - valid_directed),
-            "pair_synergies": sorted(synergy_keys - valid_pairs),
-            "triple_synergies": sorted(triple_keys - valid_triples),
+            "directed_matchups": sorted(counter_keys - valid_directed)
+                + [repr(key) for key in counters if not isinstance(key, str)],
+            "pair_synergies": sorted(synergy_keys - valid_pairs)
+                + [repr(key) for key in synergies if not isinstance(key, str)],
+            "triple_synergies": sorted(triple_keys - valid_triples)
+                + [repr(key) for key in triples if not isinstance(key, str)],
         },
         "provenance_declared": provenance_declared,
         "model_eligible_declared": explicit_eligible,
         "structural_complete": structural_complete,
-        "declared_ready": bool(structural_complete and provenance_declared and explicit_eligible),\n        "production_ready": False,
+        "declared_ready": bool(structural_complete and provenance_declared and explicit_eligible),
+        "production_ready": False,
         "warnings": [
             "Coverage is descriptive; absent table entries may be interpreted as zero by the search core.",
             "A declared provenance object is not proof that every coefficient is independently verified.",
-            "declared_ready only reflects database flags; this audit cannot independently verify source evidence.",\n            "production_ready remains false until coefficient-level evidence has been independently reviewed.",
+            "declared_ready only reflects database flags; this audit cannot independently verify source evidence.",
+            "production_ready remains false until coefficient-level evidence has been independently reviewed.",
         ],
     }
