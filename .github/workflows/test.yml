@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    name: Node.js and Python test suites
+  node-test:
+    name: Node.js test suite
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,9 +22,16 @@ jobs:
           node-version: 20
       - name: Run Node.js tests
         run: npm test
+
+  python-test:
+    name: Python engine test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Run Python adapter tests
+      - name: Run Python tests
         run: python -m unittest discover -s tests -v
