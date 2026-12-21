@@ -1,0 +1,187 @@
+"""Command-line interface for the integrated Astra 6.3 search core.
+
+Run from the repository root:
+  python -m engine.python.cli context
+  python -m engine.python.cli validate
+  python -m engine.python.cli analyze --depth 4 --time 2500
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from .adapter import ProjectDataError, load_project_context
+from .core import BrawlFish, Database, EngineError, Position, VERSION
+
+ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_CONFIG = {
+    "search_mode": "hybrid",
+    "max_depth": 6,
+    "multipv": 5,
+    "movetime_ms": 5000,
+    "use_personal_pool": True,
+    "precision": 2,
+}
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ProjectDataError(f"Cannot read {path}: {error}") from error
+
+
+def write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary.replace(path)
+
+
+def parser() -> argparse.ArgumentParser:
+    root = argparse.ArgumentParser(description=f"BrawlFish Python Engine {VERSION}")
+    root.add_argument(
+        "command",
+        choices=("context", "init", "validate", "analyze", "ban", "eval", "perft", "policy"),
+        nargs="?",
+        default="context",
+    )
+    root.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    root.add_argument("--database", type=Path, default=ROOT / "database.json")
+    root.add_argument("--position", type=Path, default=ROOT / "position.json")
+    root.add_argument("--config", type=Path, default=ROOT / "config.json")
+    root.add_argument("--depth", type=int)
+    root.add_argument("--time", type=int, dest="movetime_ms")
+    root.add_argument("--multipv", type=int)
+    root.add_argument("--mode", choices=("hybrid", "optimal", "population"))
+    root.add_argument("--all", action="store_true", help="Do not restrict user picks to personal pool")
+    root.add_argument("--json", action="store_true")
+    root.add_argument("--save", action="store_true", help="Save analyze/ban output next to the position")
+    return root
+
+
+def emit(value: Any, as_json: bool) -> None:
+    if as_json:
+        print(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False))
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if isinstance(item, (dict, list)):
+                print(f"{key}: {json.dumps(item, ensure_ascii=False)}")
+            else:
+                print(f"{key}: {item}")
+    else:
+        print(value)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parser().parse_args(argv)
+
+    if args.command == "context":
+        context = load_project_context(args.data_dir)
+        player = context["player"]
+        result = {
+            "engine": "BrawlFish",
+            "version": VERSION,
+            "rank": player.rank,
+            "region": player.region,
+            "power_level": player.power_level,
+            "player_pool": list(player.brawlers),
+            "ranked_modes": {mode: list(maps) for mode, maps in context["ranked_maps"].items()},
+            "model_data_status": context["model_data_status"],
+            "missing_model_data": context["missing_model_data"],
+            "notes": context["notes"],
+        }
+        emit(result, args.json)
+        return 0
+
+    if args.command == "init":
+        created = []
+        if not args.config.exists():
+            write_json(args.config, DEFAULT_CONFIG)
+            created.append(str(args.config))
+        if not args.position.exists():
+            write_json(args.position, {
+                "region": "EU", "rank": "Legendary", "patch": None,
+                "map": "", "mode": "", "first_pick": "Blue",
+                "user_team": "Blue", "user_slot": 1, "bans": [], "picks": [],
+            })
+            created.append(str(args.position))
+        emit({"created": created, "database_required": str(args.database),
+              "note": "No model database is generated; add reviewed coefficients explicitly."}, args.json)
+        return 0
+
+    config = dict(DEFAULT_CONFIG)
+    if args.config.exists():
+        loaded_config = read_json(args.config)
+        if not isinstance(loaded_config, dict):
+            raise ProjectDataError("Config must be a JSON object.")
+        config.update(loaded_config)
+    if args.depth is not None:
+        config["max_depth"] = args.depth
+    if args.movetime_ms is not None:
+        config["movetime_ms"] = args.movetime_ms
+    if args.multipv is not None:
+        config["multipv"] = args.multipv
+    if args.mode is not None:
+        config["search_mode"] = args.mode
+    if args.all:
+        config["use_personal_pool"] = False
+
+    db_data = read_json(args.database)
+    db = Database(db_data)
+    if args.command == "validate":
+        result = {
+            "status": "valid",
+            "patch": db.patch,
+            "region": db.region,
+            "rank": db.rank,
+            "brawlers": len(db.roster),
+            "player_pool": len(db.pool),
+            "maps": len(db.maps),
+            "modes": len(db.modes),
+            "counters": len(db.counters),
+            "synergies": len(db.synergies),
+            "triples": len(db.triples),
+        }
+        emit(result, args.json)
+        return 0
+
+    position = Position(db, read_json(args.position))
+    engine = BrawlFish(db, position, config)
+
+    if args.command == "eval":
+        emit({"score": engine.static(position.picks), "model_probability": None}, args.json)
+        return 0
+    if args.command == "perft":
+        depth = args.depth if args.depth is not None else 3
+        emit({"nodes": engine.perft(position.picks, depth)}, args.json)
+        return 0
+    if args.command == "policy":
+        source, distribution = engine.policy(position.picks)
+        emit({"source": source, "distribution": [
+            {"brawler": name, "probability": probability}
+            for name, probability in distribution
+        ]}, args.json)
+        return 0
+
+    result = engine.analyze_bans() if args.command == "ban" else engine.analyze()
+    if args.save:
+        output = args.position.with_name("analysis.json")
+        write_json(output, result)
+        result = {**result, "saved_to": str(output)}
+    emit(result, args.json)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (EngineError, ProjectDataError, OSError, ValueError, TypeError, KeyError) as error:
+        print(f"BRAWLFISH ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1)
