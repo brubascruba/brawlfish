@@ -127,6 +127,37 @@ class CliTests(unittest.TestCase):
             self.assertFalse(result["scoring_eligible"])
             self.assertTrue(output_path.exists())
 
+
+    def test_import_matches_cli_appends_validated_user_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            incoming = root / "incoming.json"
+            history = root / "history.json"
+            record = {
+                "match_id": "cli-match-1", "mode": "Gem Grab", "map": "Gem Fort",
+                "first_pick_team": "user", "user_team": "user", "user_slot": 1,
+                "bans": ["Colt"],
+                "pick_order": [
+                    {"step": 1, "team": "user", "brawler": "Tick", "eval": 1, "tag": "!"},
+                    {"step": 2, "team": "opponent", "brawler": "Bo", "eval": 0, "tag": None},
+                    {"step": 3, "team": "opponent", "brawler": "Gene", "eval": 0, "tag": None},
+                    {"step": 4, "team": "user", "brawler": "Chester", "eval": 0, "tag": None},
+                    {"step": 5, "team": "user", "brawler": "Frank", "eval": 0, "tag": None},
+                    {"step": 6, "team": "opponent", "brawler": "Stu", "eval": 0, "tag": None}
+                ],
+                "result": "win", "key_mistake": None
+            }
+            incoming.write_text(json.dumps({"matches": [record]}), encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = main(["import-matches", "--match-input", str(incoming),
+                             "--match-history", str(history), "--json"])
+            self.assertEqual(code, 0)
+            result = json.loads(output.getvalue())
+            self.assertEqual(result["imported_count"], 1)
+            saved = json.loads(history.read_text(encoding="utf-8"))
+            self.assertEqual(saved["matches"][0]["match_id"], "cli-match-1")
+
     def test_validate_accepts_explicit_model_database(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
