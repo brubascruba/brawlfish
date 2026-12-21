@@ -187,8 +187,10 @@ python -m engine.python.cli evidence-audit \
 
 It reads `data/matchup_evidence.json` and
 `data/synergy_evidence.json`, checks active/verified/Ranked scope,
-HTTPS provenance, timestamps, roster membership, and exact current Ranked
-map/mode membership. It writes `data/evidence_import_manifest.json` by
+HTTPS provenance, timezone-aware retrieval timestamps, finite numeric values,
+roster membership, unique evidence IDs, and exact current Ranked map/mode
+membership. NaN/infinity, naive timestamps, and duplicate map entries are
+rejected. It writes `data/evidence_import_manifest.json` by
 default (override with `--evidence-output`). Contradictory values are flagged
 rather than averaged. The manifest preserves evidence IDs and coverage, but
 writes **zero Astra coefficients** and always reports
