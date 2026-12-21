@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 
 from engine.python.adapter import (
-    ProjectDataError, build_player_context, canonicalize_brawler,
-    load_project_context, validate_ranked_map_pool,
+    ProjectDataError, apply_player_context_to_astra_database, build_player_context,
+    canonicalize_brawler, load_project_context, validate_ranked_map_pool,
 )
 
 
@@ -15,6 +15,7 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(canonicalize_brawler("bow"), "Bo")
         self.assertEqual(canonicalize_brawler("JENE"), "Gene")
         self.assertEqual(canonicalize_brawler("thunderfrogs"), "Thunderfrogs")
+        self.assertEqual(canonicalize_brawler("Thunder Frogs"), "Thunderfrogs")
 
     def test_project_profile_normalizes_region_and_names(self):
         db = {"player_profile": {
@@ -33,6 +34,28 @@ class AdapterTests(unittest.TestCase):
         }}
         with self.assertRaises(ProjectDataError):
             build_player_context(db)
+
+    def test_player_context_is_applied_without_changing_model_coefficients(self):
+        player = build_player_context({"player_profile": {
+            "rank": "Legendary", "region": "Europe", "power_level": 11,
+            "brawlers": ["Tick", "Thunder Frogs"], "name_aliases": {}
+        }})
+        model = {"patch": "TEST", "brawlers": {
+            "Tick": {"strength": 1.25}, "Thunderfrogs": {"strength": -0.5}
+        }, "counters": {"Tick|Thunderfrogs": 0.3}}
+        adapted = apply_player_context_to_astra_database(model, player)
+        self.assertEqual(adapted["player_pool"], ["Tick", "Thunderfrogs"])
+        self.assertEqual(adapted["region"], "EU")
+        self.assertEqual(adapted["brawlers"], model["brawlers"])
+        self.assertEqual(adapted["counters"], model["counters"])
+
+    def test_adapter_rejects_pool_missing_from_model_roster(self):
+        player = build_player_context({"player_profile": {
+            "rank": "Legendary", "region": "Europe", "power_level": 11,
+            "brawlers": ["Thunderfrogs"], "name_aliases": {}
+        }})
+        with self.assertRaises(ProjectDataError):
+            apply_player_context_to_astra_database({"brawlers": {}}, player)
 
     def test_ranked_map_pool_requires_four_unique_maps(self):
         self.assertEqual(len(validate_ranked_map_pool({"modes": [
