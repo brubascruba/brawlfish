@@ -112,6 +112,18 @@ class CoreTests(unittest.TestCase):
 
         self.assertAlmostEqual(engine.optimal((), 2).score, brute((), 2))
 
+    def test_evaluation_is_antisymmetric_when_user_team_is_swapped(self):
+        picks = ("B0", "B1", "B2", "B3", "B4", "B5")
+        blue_engine = BrawlFish(
+            self.db, position(self.db, user_team="Blue", user_slot=1),
+            dict(self.cfg, use_personal_pool=False)
+        )
+        red_engine = BrawlFish(
+            self.db, position(self.db, user_team="Red", user_slot=2),
+            dict(self.cfg, use_personal_pool=False)
+        )
+        self.assertAlmostEqual(blue_engine.static(picks), -red_engine.static(picks), places=10)
+
     def test_policy_is_normalized_and_uses_available_moves(self):
         engine = BrawlFish(self.db, self.pos, self.cfg)
         source, distribution = engine.policy(("B0",))
