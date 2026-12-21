@@ -153,3 +153,23 @@ not real Brawl Stars coefficients or recommendations.
    not a validated Ranked win predictor.
 4. Add deeper differential tests for transposition-table bounds and ban-search
    seat symmetry.
+
+
+## Read-only model database audit
+
+Before running a search against an explicit Astra database, inspect its table
+coverage with:
+
+```bash
+python -m engine.python.cli audit --database database.json --json
+```
+
+The audit reports brawler strength/mechanics records, directed matchup,
+pair/triple synergy, map/mode modifier and policy coverage, plus malformed
+interaction keys. It does not fill missing entries, infer zero coefficients,
+or change the database. Coverage is descriptive: the engine currently treats
+some absent entries as zero, so a structurally runnable database is not
+necessarily a defensible model. The report only marks production readiness
+when the database explicitly declares `model_eligible: true`, has a
+non-empty provenance object, and passes structural checks. Those declarations
+still require human source review; they are not automatically verified.
