@@ -37,6 +37,7 @@ class EvidenceImportTests(unittest.TestCase):
         self.assertEqual(result["astra_coefficients_written"], 0)
         self.assertFalse(result["scoring_eligible"])
         self.assertEqual(result["matchup_groups"][0]["advantages"], [1])
+        self.assertEqual(result["matchup_groups"][0]["sources"][0]["source_name"], "Reviewed source")
 
     def test_conflicting_values_are_flagged_not_averaged(self):
         result = build_evidence_manifest(
