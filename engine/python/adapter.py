@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-ALIASES = {"tik": "Tick", "bow": "Bo", "jene": "Gene"}
+ALIASES = {"tik": "Tick", "bow": "Bo", "jene": "Gene", "thunder frogs": "Thunderfrogs"}
 CANONICAL_NAMES = {
     "chester": "Chester", "thunderfrogs": "Thunderfrogs", "colt": "Colt",
     "najia": "Najia", "meeple": "Meeple", "frank": "Frank", "stu": "Stu",
@@ -121,3 +121,31 @@ def load_project_context(data_dir: str | Path) -> dict[str, Any]:
             "Ranked map membership does not imply map geometry or brawler recommendations.",
         ],
     }
+
+
+
+def apply_player_context_to_astra_database(
+    model_database: dict[str, Any],
+    player: PlayerContext,
+) -> dict[str, Any]:
+    """Return a copy of an explicit Astra model DB with the project player context.
+
+    This only transfers identity/context fields. Strengths, matchups, map
+    modifiers, synergies, mechanics and policy remain exactly as supplied.
+    """
+    if not isinstance(model_database, dict):
+        raise ProjectDataError("Astra model database must be an object.")
+    roster = model_database.get("brawlers")
+    if not isinstance(roster, dict):
+        raise ProjectDataError("Astra model database must contain a brawlers object.")
+    unknown = set(player.brawlers) - set(roster)
+    if unknown:
+        raise ProjectDataError(
+            "Player pool contains brawlers absent from the model roster: "
+            + ", ".join(sorted(unknown))
+        )
+    adapted = dict(model_database)
+    adapted["player_pool"] = list(player.brawlers)
+    adapted["region"] = player.region
+    adapted["rank"] = player.rank
+    return adapted
